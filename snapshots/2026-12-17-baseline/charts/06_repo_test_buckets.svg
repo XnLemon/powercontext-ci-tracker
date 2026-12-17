@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="350" viewBox="0 0 960 350" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+  <rect x="0.5" y="0.5" width="959" height="349" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="24" y="32" font-size="16" font-weight="600" fill="#0f172a">Repository Python Test LOC by Issue #3344 Area</text>
+  <text x="24" y="52" font-size="12" fill="#475569">Total 292,608 LOC across 781 files (vs 227,645 LOC src/)</text>
+  <text x="235" y="88" text-anchor="end" font-size="12" fill="#0f172a">3C_e2e</text>
+  <rect x="245" y="76" width="505" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="245" y="76" width="505.0" height="16" rx="3" fill="#2563eb"/>
+  <text x="758.0" y="88" font-size="12" fill="#475569">89,369L (228f, 1058t)</text>
+  <text x="235" y="116" text-anchor="end" font-size="12" fill="#0f172a">3B_core_builtin_kb</text>
+  <rect x="245" y="104" width="505" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="245" y="104" width="461.4" height="16" rx="3" fill="#0891b2"/>
+  <text x="714.4" y="116" font-size="12" fill="#475569">81,655L (229f, 2213t)</text>
+  <text x="235" y="144" text-anchor="end" font-size="12" fill="#0f172a">2B_cli_installer_service</text>
+  <rect x="245" y="132" width="505" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="245" y="132" width="197.4" height="16" rx="3" fill="#7c3aed"/>
+  <text x="450.4" y="144" font-size="12" fill="#475569">34,936L (71f, 1142t)</text>
+  <text x="235" y="172" text-anchor="end" font-size="12" fill="#0f172a">3B_core_other</text>
+  <rect x="245" y="160" width="505" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="245" y="160" width="164.2" height="16" rx="3" fill="#059669"/>
+  <text x="417.2" y="172" font-size="12" fill="#475569">29,053L (96f, 795t)</text>
+  <text x="235" y="200" text-anchor="end" font-size="12" fill="#0f172a">3A_server_bg_obs</text>
+  <rect x="245" y="188" width="505" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="245" y="188" width="89.7" height="16" rx="3" fill="#d97706"/>
+  <text x="342.7" y="200" font-size="12" fill="#475569">15,872L (49f, 423t)</text>
+  <text x="235" y="228" text-anchor="end" font-size="12" fill="#0f172a">2A_host_plugins_adapters</text>
+  <rect x="245" y="216" width="505" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="245" y="216" width="86.6" height="16" rx="3" fill="#dc2626"/>
+  <text x="339.6" y="228" font-size="12" fill="#475569">15,320L (34f, 433t)</text>
+  <text x="235" y="256" text-anchor="end" font-size="12" fill="#0f172a">1A_offline_eval</text>
+  <rect x="245" y="244" width="505" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="245" y="244" width="66.1" height="16" rx="3" fill="#4f46e5"/>
+  <text x="319.1" y="256" font-size="12" fill="#475569">11,699L (31f, 319t)</text>
+  <text x="235" y="284" text-anchor="end" font-size="12" fill="#0f172a">1B_ci_tooling_scripts</text>
+  <rect x="245" y="272" width="505" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="245" y="272" width="49.0" height="16" rx="3" fill="#0d9488"/>
+  <text x="302.0" y="284" font-size="12" fill="#475569">8,664L (25f, 321t)</text>
+  <text x="235" y="312" text-anchor="end" font-size="12" fill="#0f172a">1C_release_packaging_guidance</text>
+  <rect x="245" y="300" width="505" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="245" y="300" width="34.1" height="16" rx="3" fill="#2563eb"/>
+  <text x="287.1" y="312" font-size="12" fill="#475569">6,040L (18f, 175t)</text>
+</svg>

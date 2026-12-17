@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="558" viewBox="0 0 960 558" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+  <rect x="0.5" y="0.5" width="959" height="557" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="24" y="32" font-size="16" font-weight="600" fill="#0f172a">PR #3347 full-matrix Queue vs Execution (Run 50048406495)</text>
+  <text x="24" y="52" font-size="12" fill="#475569">Total queue 177.5m vs total execution 115.3m across 17 jobs</text>
+  <rect x="24" y="64" width="12" height="10" rx="2" fill="#f59e0b"/>
+  <text x="42" y="73" font-size="12" fill="#475569">Queue wait</text>
+  <rect x="130" y="64" width="12" height="10" rx="2" fill="#2563eb"/>
+  <text x="148" y="73" font-size="12" fill="#475569">Execution (pass)</text>
+  <rect x="275" y="64" width="12" height="10" rx="2" fill="#dc2626"/>
+  <text x="293" y="73" font-size="12" fill="#475569">Execution (fail)</text>
+  <line x1="240.0" y1="82" x2="240.0" y2="532" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="240.0" y="550" text-anchor="middle" font-size="12" fill="#475569">0m</text>
+  <line x1="332.9" y1="82" x2="332.9" y2="532" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="332.9" y="550" text-anchor="middle" font-size="12" fill="#475569">5m</text>
+  <line x1="425.7" y1="82" x2="425.7" y2="532" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="425.7" y="550" text-anchor="middle" font-size="12" fill="#475569">10m</text>
+  <line x1="518.6" y1="82" x2="518.6" y2="532" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="518.6" y="550" text-anchor="middle" font-size="12" fill="#475569">15m</text>
+  <line x1="611.5" y1="82" x2="611.5" y2="532" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="611.5" y="550" text-anchor="middle" font-size="12" fill="#475569">20m</text>
+  <line x1="704.3" y1="82" x2="704.3" y2="532" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="704.3" y="550" text-anchor="middle" font-size="12" fill="#475569">25m</text>
+  <line x1="797.2" y1="82" x2="797.2" y2="532" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="797.2" y="550" text-anchor="middle" font-size="12" fill="#475569">30m</text>
+  <text x="230" y="101" text-anchor="end" font-size="12" fill="#0f172a">tests (3.14, e2e, shard 0)</text>
+  <rect x="240" y="90" width="379.8" height="16" rx="2" fill="#f59e0b" opacity="0.9"/>
+  <rect x="619.8" y="90" width="148.0" height="16" rx="2" fill="#2563eb"/>
+  <text x="773.9" y="101" font-size="12" fill="#475569">q 20.4m + r 8.0m</text>
+  <text x="230" y="128" text-anchor="end" font-size="12" fill="#0f172a">tests (3.12, e2e, shard 0)</text>
+  <rect x="240" y="117" width="301.4" height="16" rx="2" fill="#f59e0b" opacity="0.9"/>
+  <rect x="541.4" y="117" width="225.1" height="16" rx="2" fill="#2563eb"/>
+  <text x="772.6" y="128" font-size="12" fill="#475569">q 16.2m + r 12.1m</text>
+  <text x="230" y="155" text-anchor="end" font-size="12" fill="#0f172a">tests (3.13, e2e, shard 0)</text>
+  <rect x="240" y="144" width="272.5" height="16" rx="2" fill="#f59e0b" opacity="0.9"/>
+  <rect x="512.5" y="144" width="180.7" height="16" rx="2" fill="#2563eb"/>
+  <text x="699.2" y="155" font-size="12" fill="#475569">q 14.7m + r 9.7m</text>
+  <text x="230" y="182" text-anchor="end" font-size="12" fill="#0f172a">tests (3.11, e2e, shard 0)</text>
+  <rect x="240" y="171" width="254.8" height="16" rx="2" fill="#f59e0b" opacity="0.9"/>
+  <rect x="494.8" y="171" width="196.9" height="16" rx="2" fill="#2563eb"/>
+  <text x="697.7" y="182" font-size="12" fill="#475569">q 13.7m + r 10.6m</text>
+  <text x="230" y="209" text-anchor="end" font-size="12" fill="#0f172a">tests (3.12, e2e, shard 1)</text>
+  <rect x="240" y="198" width="318.0" height="16" rx="2" fill="#f59e0b" opacity="0.9"/>
+  <rect x="558.0" y="198" width="133.4" height="16" rx="2" fill="#2563eb"/>
+  <text x="697.3" y="209" font-size="12" fill="#475569">q 17.1m + r 7.2m</text>
+  <text x="230" y="236" text-anchor="end" font-size="12" fill="#0f172a">tests (3.13, unit)</text>
+  <rect x="240" y="225" width="273.0" height="16" rx="2" fill="#f59e0b" opacity="0.9"/>
+  <rect x="513.0" y="225" width="169.4" height="16" rx="2" fill="#dc2626"/>
+  <text x="688.4" y="236" font-size="12" fill="#475569">q 14.7m + r 9.1m</text>
+  <text x="230" y="263" text-anchor="end" font-size="12" fill="#0f172a">tests (3.14, unit)</text>
+  <rect x="240" y="252" width="287.3" height="16" rx="2" fill="#f59e0b" opacity="0.9"/>
+  <rect x="527.3" y="252" width="143.4" height="16" rx="2" fill="#dc2626"/>
+  <text x="676.7" y="263" font-size="12" fill="#475569">q 15.5m + r 7.7m</text>
+  <text x="230" y="290" text-anchor="end" font-size="12" fill="#0f172a">tests (3.11, unit)</text>
+  <rect x="240" y="279" width="235.9" height="16" rx="2" fill="#f59e0b" opacity="0.9"/>
+  <rect x="475.9" y="279" width="183.3" height="16" rx="2" fill="#dc2626"/>
+  <text x="665.2" y="290" font-size="12" fill="#475569">q 12.7m + r 9.9m</text>
+  <text x="230" y="317" text-anchor="end" font-size="12" fill="#0f172a">tests (3.12, unit)</text>
+  <rect x="240" y="306" width="199.7" height="16" rx="2" fill="#f59e0b" opacity="0.9"/>
+  <rect x="439.7" y="306" width="206.5" height="16" rx="2" fill="#dc2626"/>
+  <text x="652.2" y="317" font-size="12" fill="#475569">q 10.8m + r 11.1m</text>
+  <text x="230" y="344" text-anchor="end" font-size="12" fill="#0f172a">tests (3.14, e2e, shard 1)</text>
+  <rect x="240" y="333" width="268.0" height="16" rx="2" fill="#f59e0b" opacity="0.9"/>
+  <rect x="508.0" y="333" width="109.0" height="16" rx="2" fill="#2563eb"/>
+  <text x="623.0" y="344" font-size="12" fill="#475569">q 14.4m + r 5.9m</text>
+  <text x="230" y="371" text-anchor="end" font-size="12" fill="#0f172a">tests (3.13, e2e, shard 1)</text>
+  <rect x="240" y="360" width="259.1" height="16" rx="2" fill="#f59e0b" opacity="0.9"/>
+  <rect x="499.1" y="360" width="99.0" height="16" rx="2" fill="#2563eb"/>
+  <text x="604.1" y="371" font-size="12" fill="#475569">q 13.9m + r 5.3m</text>
+  <text x="230" y="398" text-anchor="end" font-size="12" fill="#0f172a">tests (3.11, e2e, shard 1)</text>
+  <rect x="240" y="387" width="195.6" height="16" rx="2" fill="#f59e0b" opacity="0.9"/>
+  <rect x="435.6" y="387" width="73.7" height="16" rx="2" fill="#2563eb"/>
+  <text x="515.3" y="398" font-size="12" fill="#475569">q 10.5m + r 4.0m</text>
+  <text x="230" y="425" text-anchor="end" font-size="12" fill="#0f172a">check-website</text>
+  <rect x="240" y="414" width="8.0" height="16" rx="2" fill="#f59e0b" opacity="0.9"/>
+  <rect x="248.0" y="414" width="164.9" height="16" rx="2" fill="#2563eb"/>
+  <text x="418.9" y="425" font-size="12" fill="#475569">q 0.4m + r 8.9m</text>
+  <text x="230" y="452" text-anchor="end" font-size="12" fill="#0f172a">CI preflight</text>
+  <rect x="240" y="441" width="8.4" height="16" rx="2" fill="#f59e0b" opacity="0.9"/>
+  <rect x="248.4" y="441" width="64.1" height="16" rx="2" fill="#2563eb"/>
+  <text x="318.4" y="452" font-size="12" fill="#475569">q 0.5m + r 3.5m</text>
+  <text x="230" y="479" text-anchor="end" font-size="12" fill="#0f172a">docs-tests</text>
+  <rect x="240" y="468" width="25.1" height="16" rx="2" fill="#f59e0b" opacity="0.9"/>
+  <rect x="265.1" y="468" width="21.9" height="16" rx="2" fill="#2563eb"/>
+  <text x="293.0" y="479" font-size="12" fill="#475569">q 1.4m + r 1.2m</text>
+  <text x="230" y="506" text-anchor="end" font-size="12" fill="#0f172a">website-link-validation-windows</text>
+  <rect x="240" y="495" width="0.9" height="16" rx="2" fill="#f59e0b" opacity="0.9"/>
+  <rect x="240.9" y="495" width="19.9" height="16" rx="2" fill="#2563eb"/>
+  <text x="266.8" y="506" font-size="12" fill="#475569">q 0.1m + r 1.1m</text>
+</svg>

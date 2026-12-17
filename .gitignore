@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+raw/
+tmp/
+.DS_Store
+*.zip

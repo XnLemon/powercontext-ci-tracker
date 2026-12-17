@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="434" viewBox="0 0 960 434" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+  <rect x="0.5" y="0.5" width="959" height="433" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="24" y="32" font-size="16" font-weight="600" fill="#0f172a">Unit Suite CPU-Seconds by Domain (Py 3.12)</text>
+  <text x="24" y="52" font-size="12" fill="#475569">Total 11,249 CPU-s across 12,373 cases (532 modules)</text>
+  <text x="210" y="88" text-anchor="end" font-size="12" fill="#0f172a">Dashboard (in unit)</text>
+  <rect x="220" y="76" width="530" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="220" y="76" width="530.0" height="16" rx="3" fill="#2563eb"/>
+  <text x="758.0" y="88" font-size="12" fill="#475569">2,115s (18.8%, 17m)</text>
+  <text x="210" y="116" text-anchor="end" font-size="12" fill="#0f172a">Persistence &amp; Migrations</text>
+  <rect x="220" y="104" width="530" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="220" y="104" width="438.0" height="16" rx="3" fill="#0891b2"/>
+  <text x="666.0" y="116" font-size="12" fill="#475569">1,748s (15.5%, 85m)</text>
+  <text x="210" y="144" text-anchor="end" font-size="12" fill="#0f172a">CLI / Installer / Ops</text>
+  <rect x="220" y="132" width="530" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="220" y="132" width="409.1" height="16" rx="3" fill="#7c3aed"/>
+  <text x="637.1" y="144" font-size="12" fill="#475569">1,632s (14.5%, 72m)</text>
+  <text x="210" y="172" text-anchor="end" font-size="12" fill="#0f172a">Other Unit</text>
+  <rect x="220" y="160" width="530" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="220" y="160" width="310.1" height="16" rx="3" fill="#059669"/>
+  <text x="538.1" y="172" font-size="12" fill="#475569">1,238s (11.0%, 74m)</text>
+  <text x="210" y="200" text-anchor="end" font-size="12" fill="#0f172a">Server / HTTP / Obs</text>
+  <rect x="220" y="188" width="530" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="220" y="188" width="231.1" height="16" rx="3" fill="#d97706"/>
+  <text x="459.1" y="200" font-size="12" fill="#475569">922s (8.2%, 39m)</text>
+  <text x="210" y="228" text-anchor="end" font-size="12" fill="#0f172a">CI / Release / Tooling</text>
+  <rect x="220" y="216" width="530" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="220" y="216" width="219.5" height="16" rx="3" fill="#dc2626"/>
+  <text x="447.5" y="228" font-size="12" fill="#475569">876s (7.8%, 37m)</text>
+  <text x="210" y="256" text-anchor="end" font-size="12" fill="#0f172a">Builtin Other</text>
+  <rect x="220" y="244" width="530" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="220" y="244" width="190.8" height="16" rx="3" fill="#4f46e5"/>
+  <text x="418.8" y="256" font-size="12" fill="#475569">762s (6.8%, 24m)</text>
+  <text x="210" y="284" text-anchor="end" font-size="12" fill="#0f172a">Builtin Runtime</text>
+  <rect x="220" y="272" width="530" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="220" y="272" width="171.9" height="16" rx="3" fill="#0d9488"/>
+  <text x="399.9" y="284" font-size="12" fill="#475569">686s (6.1%, 72m)</text>
+  <text x="210" y="312" text-anchor="end" font-size="12" fill="#0f172a">Prompt Privacy Matrix</text>
+  <rect x="220" y="300" width="530" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="220" y="300" width="138.1" height="16" rx="3" fill="#2563eb"/>
+  <text x="366.1" y="312" font-size="12" fill="#475569">551s (4.9%, 1m)</text>
+  <text x="210" y="340" text-anchor="end" font-size="12" fill="#0f172a">Host Plugins &amp; Adapters</text>
+  <rect x="220" y="328" width="530" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="220" y="328" width="83.3" height="16" rx="3" fill="#0891b2"/>
+  <text x="311.3" y="340" font-size="12" fill="#475569">332s (3.0%, 37m)</text>
+  <text x="210" y="368" text-anchor="end" font-size="12" fill="#0f172a">Builtin Artifacts</text>
+  <rect x="220" y="356" width="530" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="220" y="356" width="44.9" height="16" rx="3" fill="#7c3aed"/>
+  <text x="272.9" y="368" font-size="12" fill="#475569">179s (1.6%, 48m)</text>
+  <text x="210" y="396" text-anchor="end" font-size="12" fill="#0f172a">Offline Eval / Bub</text>
+  <rect x="220" y="384" width="530" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="220" y="384" width="31.2" height="16" rx="3" fill="#059669"/>
+  <text x="259.2" y="396" font-size="12" fill="#475569">125s (1.1%, 1m)</text>
+</svg>
