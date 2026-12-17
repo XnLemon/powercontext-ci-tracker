@@ -8,7 +8,7 @@ Tracks **repo-wide PR CI distributions (P50 / P90 / Max across tiers & job famil
 
 ## Baseline Results (`2026-12-17-baseline`)
 
-> Full tables & copyable GitHub Mermaid blocks: [snapshots/2026-12-17-baseline/report.md](snapshots/2026-12-17-baseline/report.md) · Offline interactive dashboard: [snapshots/2026-12-17-baseline/dashboard.html](snapshots/2026-12-17-baseline/dashboard.html)
+> Full tables & copyable GitHub Mermaid blocks: [snapshots/2026-12-17-baseline/report.md](snapshots/2026-12-17-baseline/report.md) · File-level triage backlog: [snapshots/2026-12-17-baseline/triage.md](snapshots/2026-12-17-baseline/triage.md) · Private roadmap draft: [drafts/roadmap.md](drafts/roadmap.md) · Offline dashboard: [snapshots/2026-12-17-baseline/dashboard.html](snapshots/2026-12-17-baseline/dashboard.html)
 
 ### Key Baseline Numbers
 
@@ -55,14 +55,18 @@ Tracks **repo-wide PR CI distributions (P50 / P90 / Max across tiers & job famil
 
 ```text
 .
+├── drafts/
+│   └── roadmap.md              # Private working draft: 3-phase roadmap (Cleanup -> E2E Boundary -> PR/Nightly)
 ├── scripts/
 │   ├── analyze_repo_tests.py   # Static audit of local powercontext checkout (LOC, mocks, private refs, CI coupling)
+│   ├── audit_candidates.py     # Generate file-level triage backlog (Ultra-defensive / Slow outliers / E2E whitebox / Nightly)
 │   ├── collect_snapshot.py     # Collect repo-wide PR cohort stats + master run + clean passing JUnit via `gh`
 │   └── generate_report.py      # Render SVG/PNG charts, report.md (with Mermaid), dashboard.html, and weekly_diff.md
 └── snapshots/
     └── 2026-12-17-baseline/
         ├── snapshot.json       # Structured repo-wide PR cohort + passing JUnit + static repo audit
         ├── report.md           # Full baseline report with tables & copyable GitHub Mermaid blocks
+        ├── triage.md           # Auto-generated file- and case-level cleanup & nightly triage backlog
         ├── dashboard.html      # Offline interactive HTML dashboard
         └── charts/             # 2x Retina PNG screenshots + standalone SVG vector charts
 ```
