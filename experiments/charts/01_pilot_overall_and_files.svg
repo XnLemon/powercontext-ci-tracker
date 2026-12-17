@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="432" viewBox="0 0 980 432" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+  <rect x="0.5" y="0.5" width="979" height="431" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="24" y="32" font-size="16" font-weight="600" fill="#0f172a">Phase 1 Pilot Before vs After (exp/3344-phase1-pilot)</text>
+  <text x="24" y="52" font-size="12" fill="#475569">Measured locally with pytest -n auto on identical machine &amp; checkout (upstream/master@799d33796)</text>
+  <rect x="24" y="70" width="296" height="74" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="38" y="90" font-size="12" fill="#475569">Wall-Clock (-n auto)</text>
+  <text x="38" y="114" font-size="18" font-weight="700" fill="#0f172a">74.0s → 14.9s</text>
+  <text x="38" y="133" font-size="12" font-weight="600" fill="#059669">-79.9% (5.0x faster)</text>
+  <rect x="342" y="70" width="296" height="74" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="356" y="90" font-size="12" fill="#475569">Sum CPU-Seconds</text>
+  <text x="356" y="114" font-size="18" font-weight="700" fill="#0f172a">501.8s → 82.6s</text>
+  <text x="356" y="133" font-size="12" font-weight="600" fill="#059669">-83.5% (6.1x less CPU)</text>
+  <rect x="660" y="70" width="296" height="74" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="674" y="90" font-size="12" fill="#475569">Net Code &amp; Coverage</text>
+  <text x="674" y="114" font-size="18" font-weight="700" fill="#0f172a">-358 LOC (+56 / -414)</text>
+  <text x="674" y="133" font-size="12" font-weight="600" fill="#059669">0 prod edits · 100% pass · Ruff clean</text>
+  <rect x="24" y="157" width="12" height="10" rx="2" fill="#94a3b8"/>
+  <text x="42" y="166" font-size="12" fill="#475569">Before cleanup (CPU-s)</text>
+  <rect x="195" y="157" width="12" height="10" rx="2" fill="#059669"/>
+  <text x="213" y="166" font-size="12" fill="#475569">After cleanup (CPU-s)</text>
+  <line x1="260.0" y1="178" x2="260.0" y2="408" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="260.0" y="425" text-anchor="middle" font-size="11" fill="#475569">0s</text>
+  <line x1="375.5" y1="178" x2="375.5" y2="408" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="375.5" y="425" text-anchor="middle" font-size="11" fill="#475569">100s</text>
+  <line x1="491.0" y1="178" x2="491.0" y2="408" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="491.0" y="425" text-anchor="middle" font-size="11" fill="#475569">200s</text>
+  <line x1="606.6" y1="178" x2="606.6" y2="408" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="606.6" y="425" text-anchor="middle" font-size="11" fill="#475569">300s</text>
+  <line x1="722.1" y1="178" x2="722.1" y2="408" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="722.1" y="425" text-anchor="middle" font-size="11" fill="#475569">400s</text>
+  <text x="248" y="200" text-anchor="end" font-size="12" font-weight="600" fill="#0f172a">test_automatic_prompt_privacy</text>
+  <text x="248" y="216" text-anchor="end" font-size="11" fill="#475569">690 cases → 122 cases</text>
+  <rect x="260" y="188" width="471.4" height="14" rx="2" fill="#94a3b8"/>
+  <text x="738.4" y="199" font-size="11" fill="#475569">408.1s</text>
+  <rect x="260" y="206" width="39.5" height="14" rx="2" fill="#059669"/>
+  <text x="306.5" y="217" font-size="12" font-weight="600" fill="#059669">34.2s (-91.6%)</text>
+  <text x="248" y="254" text-anchor="end" font-size="12" font-weight="600" fill="#0f172a">test_ci_pipeline</text>
+  <text x="248" y="270" text-anchor="end" font-size="11" fill="#475569">79 cases → 62 cases</text>
+  <rect x="260" y="242" width="50.4" height="14" rx="2" fill="#94a3b8"/>
+  <text x="317.4" y="253" font-size="11" fill="#475569">43.7s</text>
+  <rect x="260" y="260" width="26.1" height="14" rx="2" fill="#059669"/>
+  <text x="293.1" y="271" font-size="12" font-weight="600" fill="#059669">22.6s (-48.2%)</text>
+  <text x="248" y="308" text-anchor="end" font-size="12" font-weight="600" fill="#0f172a">test_service_maintenance</text>
+  <text x="248" y="324" text-anchor="end" font-size="11" fill="#475569">49 cases → 49 cases</text>
+  <rect x="260" y="296" width="46.1" height="14" rx="2" fill="#94a3b8"/>
+  <text x="313.1" y="307" font-size="11" fill="#475569">39.9s</text>
+  <rect x="260" y="314" width="10.9" height="14" rx="2" fill="#059669"/>
+  <text x="277.9" y="325" font-size="12" font-weight="600" fill="#059669">9.4s (-76.3%)</text>
+  <text x="248" y="362" text-anchor="end" font-size="12" font-weight="600" fill="#0f172a">test_e2e_workflow_contract</text>
+  <text x="248" y="378" text-anchor="end" font-size="11" fill="#475569">40 cases → 31 cases</text>
+  <rect x="260" y="350" width="11.7" height="14" rx="2" fill="#94a3b8"/>
+  <text x="278.7" y="361" font-size="11" fill="#475569">10.2s</text>
+  <rect x="260" y="368" width="18.9" height="14" rx="2" fill="#2563eb"/>
+  <text x="285.9" y="379" font-size="12" font-weight="600" fill="#2563eb">16.4s (+61.0%)</text>
+</svg>

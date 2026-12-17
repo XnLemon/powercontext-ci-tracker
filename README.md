@@ -6,6 +6,26 @@ Tracks **repo-wide PR CI distributions (P50 / P90 / Max across tiers & job famil
 
 ---
 
+## Latest Fork Pilot Experiment (`exp/3344-phase1-pilot`)
+
+> Full experiment log & Mermaid block: [experiments/2026-12-18-phase1-pilot.md](experiments/2026-12-18-phase1-pilot.md) · Fork branch: [XnLemon/powercontext@exp/3344-phase1-pilot](https://github.com/XnLemon/powercontext/tree/exp/3344-phase1-pilot) (`+56 / -414`, net `-358 LOC`, `0` production code edits)
+
+| Metric | Before | After | Delta |
+| --- | ---: | ---: | ---: |
+| **Wall-Clock (`pytest -n auto`, 5 files)** | **73.99s** | **14.88s** | **-79.9% (5.0x faster)** |
+| **Sum CPU-Seconds** | **501.80s** | **82.64s** | **-83.5% (6.1x less CPU)** |
+| **Prompt-Privacy Matrix (`test_automatic_prompt_privacy.py`)** | 408.10s (690c) | **34.22s** (122c) | **-91.6%** (100% of 66 rules kept in-process in `0.15s`) |
+| **Service Maintenance (`test_service_maintenance.py`)** | 39.89s (49c) | **9.45s** (49c) | **-76.3%** (0 cases removed; 30.1s sleep → `<0.01s`) |
+| **CI Pipeline (`test_ci_pipeline.py`)** | 43.66s (79c) | **22.62s** (62c) | **-48.2%** (`-306 LOC`; +~23s extra saved on Linux CI) |
+
+### Pilot Before vs After: Overall & Per-File CPU-Seconds
+![Phase 1 Pilot Overall and Per-File Before vs After](experiments/charts/01_pilot_overall_and_files.png)
+
+### Pilot Before vs After: Top 5 Hotspot Functions Eliminated
+![Phase 1 Pilot Top 5 Hotspot Functions Eliminated](experiments/charts/02_pilot_hotspot_functions.png)
+
+---
+
 ## Baseline Results (`2026-12-17-baseline`)
 
 > Full tables & copyable GitHub Mermaid blocks: [snapshots/2026-12-17-baseline/report.md](snapshots/2026-12-17-baseline/report.md) · File-level triage backlog: [snapshots/2026-12-17-baseline/triage.md](snapshots/2026-12-17-baseline/triage.md) · Private roadmap draft: [drafts/roadmap.md](drafts/roadmap.md) · Offline dashboard: [snapshots/2026-12-17-baseline/dashboard.html](snapshots/2026-12-17-baseline/dashboard.html)
@@ -57,11 +77,15 @@ Tracks **repo-wide PR CI distributions (P50 / P90 / Max across tiers & job famil
 .
 ├── drafts/
 │   └── roadmap.md              # Private working draft: 3-phase roadmap (Cleanup -> E2E Boundary -> PR/Nightly)
+├── experiments/
+│   ├── 2026-12-18-phase1-pilot.md  # Fork Phase 1 pilot experiment log & Before/After metrics
+│   └── charts/                 # 2x Retina PNG & SVG charts for experiment diffs
 ├── scripts/
 │   ├── analyze_repo_tests.py   # Static audit of local powercontext checkout (LOC, mocks, private refs, CI coupling)
 │   ├── audit_candidates.py     # Generate file-level triage backlog (Ultra-defensive / Slow outliers / E2E whitebox / Nightly)
 │   ├── collect_snapshot.py     # Collect repo-wide PR cohort stats + master run + clean passing JUnit via `gh`
-│   └── generate_report.py      # Render SVG/PNG charts, report.md (with Mermaid), dashboard.html, and weekly_diff.md
+│   ├── generate_report.py      # Render SVG/PNG charts, report.md (with Mermaid), dashboard.html, and weekly_diff.md
+│   └── plot_experiment_diff.py # Render Before vs After SVG/PNG charts from two pytest JUnit XML files
 └── snapshots/
     └── 2026-12-17-baseline/
         ├── snapshot.json       # Structured repo-wide PR cohort + passing JUnit + static repo audit
@@ -91,5 +115,15 @@ Zero third-party Python dependencies (pure Python 3.11+ stdlib; `--png-chrome` r
 python3 scripts/generate_report.py \
   snapshots/2026-12-24-week1/snapshot.json \
   --baseline snapshots/2026-12-17-baseline/snapshot.json \
+  --png-chrome
+```
+
+### 3. Plot Experiment Before / After JUnit Diffs
+
+```bash
+python3 scripts/plot_experiment_diff.py \
+  --before before.xml \
+  --after after.xml \
+  --out-dir experiments/charts \
   --png-chrome
 ```
