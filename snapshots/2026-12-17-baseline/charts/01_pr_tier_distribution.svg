@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="370" viewBox="0 0 980 370" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+  <rect x="0.5" y="0.5" width="979" height="369" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="24" y="32" font-size="16" font-weight="600" fill="#0f172a">Repo-Wide PR CI Wall-Clock Distribution (2026-12-15T16:39 .. 2026-12-17T11:51 UTC)</text>
+  <text x="24" y="52" font-size="12" fill="#475569">Sample: 75 completed PR runs (39 pass / 36 fail) | 35% of green PRs hit Full-matrix (12 Py jobs)</text>
+  <rect x="24" y="64" width="14" height="10" rx="2" fill="#2563eb"/>
+  <text x="44" y="73" font-size="12" fill="#475569">P50 (median)</text>
+  <rect x="148" y="64" width="14" height="10" rx="2" fill="#93c5fd"/>
+  <text x="168" y="73" font-size="12" fill="#475569">P50 → P90</text>
+  <line x1="252" y1="69" x2="274" y2="69" stroke="#475569" stroke-width="2" stroke-dasharray="3,2"/>
+  <circle cx="274" cy="69" r="3.5" fill="#dc2626"/>
+  <text x="284" y="73" font-size="12" fill="#475569">Max</text>
+  <line x1="275.0" y1="86" x2="275.0" y2="344" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="275.0" y="362" text-anchor="middle" font-size="12" fill="#475569">0m</text>
+  <line x1="339.5" y1="86" x2="339.5" y2="344" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="339.5" y="362" text-anchor="middle" font-size="12" fill="#475569">20m</text>
+  <line x1="404.0" y1="86" x2="404.0" y2="344" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="404.0" y="362" text-anchor="middle" font-size="12" fill="#475569">40m</text>
+  <line x1="468.5" y1="86" x2="468.5" y2="344" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="468.5" y="362" text-anchor="middle" font-size="12" fill="#475569">60m</text>
+  <line x1="533.0" y1="86" x2="533.0" y2="344" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="533.0" y="362" text-anchor="middle" font-size="12" fill="#475569">80m</text>
+  <line x1="597.5" y1="86" x2="597.5" y2="344" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="597.5" y="362" text-anchor="middle" font-size="12" fill="#475569">100m</text>
+  <line x1="662.0" y1="86" x2="662.0" y2="344" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="662.0" y="362" text-anchor="middle" font-size="12" fill="#475569">120m</text>
+  <line x1="726.5" y1="86" x2="726.5" y2="344" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="726.5" y="362" text-anchor="middle" font-size="12" fill="#475569">140m</text>
+  <line x1="24" y1="180" x2="956" y2="180" stroke="#e2e8f0"/>
+  <text x="263" y="106" text-anchor="end" font-size="12" font-weight="600" fill="#0f172a">All Completed PRs (pass + fail)</text>
+  <text x="263" y="122" text-anchor="end" font-size="11" fill="#475569">n=75</text>
+  <line x1="531.7" y1="110" x2="707.8" y2="110" stroke="#475569" stroke-width="1.8" stroke-dasharray="3,2"/>
+  <circle cx="707.8" cy="110" r="4" fill="#dc2626"/>
+  <rect x="275" y="100" width="67.1" height="20" rx="3" fill="#475569"/>
+  <rect x="342.1" y="100" width="189.6" height="20" rx="3" fill="#475569" opacity="0.32"/>
+  <text x="716.8" y="114" font-size="12" fill="#0f172a">P50 20.8m · P90 79.6m · Max 134m</text>
+  <text x="263" y="154" text-anchor="end" font-size="12" font-weight="600" fill="#0f172a">All Green PRs (full pipeline)</text>
+  <text x="263" y="170" text-anchor="end" font-size="11" fill="#475569">n=37</text>
+  <line x1="597.1" y1="158" x2="707.8" y2="158" stroke="#475569" stroke-width="1.8" stroke-dasharray="3,2"/>
+  <circle cx="707.8" cy="158" r="4" fill="#dc2626"/>
+  <rect x="275" y="148" width="101.9" height="20" rx="3" fill="#0891b2"/>
+  <rect x="376.9" y="148" width="220.2" height="20" rx="3" fill="#0891b2" opacity="0.32"/>
+  <text x="716.8" y="162" font-size="12" fill="#0f172a">P50 31.6m · P90 99.9m · Max 134m</text>
+  <text x="263" y="202" text-anchor="end" font-size="12" font-weight="600" fill="#0f172a">Docs / Non-Python PR (0 Py jobs)</text>
+  <text x="263" y="218" text-anchor="end" font-size="11" fill="#475569">n=11 (29.7%) · med 6 jobs</text>
+  <line x1="369.8" y1="206" x2="384.6" y2="206" stroke="#475569" stroke-width="1.8" stroke-dasharray="3,2"/>
+  <circle cx="384.6" cy="206" r="4" fill="#dc2626"/>
+  <rect x="275" y="196" width="59.3" height="20" rx="3" fill="#059669"/>
+  <rect x="334.3" y="196" width="35.5" height="20" rx="3" fill="#059669" opacity="0.32"/>
+  <text x="393.6" y="210" font-size="12" fill="#0f172a">P50 18.4m · P90 29.4m · Max 34m</text>
+  <text x="263" y="250" text-anchor="end" font-size="12" font-weight="600" fill="#0f172a">Scoped Python PR (4 Py jobs)</text>
+  <text x="263" y="266" text-anchor="end" font-size="11" fill="#475569">n=13 (35.1%) · med 55 jobs</text>
+  <line x1="580.1" y1="254" x2="684.9" y2="254" stroke="#475569" stroke-width="1.8" stroke-dasharray="3,2"/>
+  <circle cx="684.9" cy="254" r="4" fill="#dc2626"/>
+  <rect x="275" y="244" width="110.0" height="20" rx="3" fill="#2563eb"/>
+  <rect x="385.0" y="244" width="195.1" height="20" rx="3" fill="#2563eb" opacity="0.32"/>
+  <text x="693.9" y="258" font-size="12" fill="#0f172a">P50 34.1m · P90 94.6m · Max 127m</text>
+  <text x="263" y="298" text-anchor="end" font-size="12" font-weight="600" fill="#0f172a">Full-matrix PR (12 Py jobs)</text>
+  <text x="263" y="314" text-anchor="end" font-size="11" fill="#475569">n=13 (35.1%) · med 64 jobs</text>
+  <line x1="612.9" y1="302" x2="707.8" y2="302" stroke="#475569" stroke-width="1.8" stroke-dasharray="3,2"/>
+  <circle cx="707.8" cy="302" r="4" fill="#dc2626"/>
+  <rect x="275" y="292" width="239.3" height="20" rx="3" fill="#dc2626"/>
+  <rect x="514.3" y="292" width="98.7" height="20" rx="3" fill="#dc2626" opacity="0.32"/>
+  <text x="716.8" y="306" font-size="12" fill="#0f172a">P50 74.2m · P90 104.8m · Max 134m</text>
+</svg>

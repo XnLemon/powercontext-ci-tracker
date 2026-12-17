@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="350" viewBox="0 0 960 350" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+  <rect x="0.5" y="0.5" width="959" height="349" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="24" y="32" font-size="16" font-weight="600" fill="#0f172a">Test Suite CPU Concentration (Pareto Curves — Clean Passing Run)</text>
+  <text x="24" y="52" font-size="12" fill="#475569">Heavy Pareto skew: Top 20 modules dominate both Unit and E2E CPU time</text>
+  <text x="70" y="76" font-size="13" font-weight="600" fill="#0f172a">Unit Suite Pareto (560 mods · 4,392s)</text>
+  <line x1="70" y1="304.0" x2="444" y2="304.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="64" y="308.0" text-anchor="end" font-size="11" fill="#475569">0%</text>
+  <line x1="70" y1="251.0" x2="444" y2="251.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="64" y="255.0" text-anchor="end" font-size="11" fill="#475569">25%</text>
+  <line x1="70" y1="198.0" x2="444" y2="198.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="64" y="202.0" text-anchor="end" font-size="11" fill="#475569">50%</text>
+  <line x1="70" y1="145.0" x2="444" y2="145.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="64" y="149.0" text-anchor="end" font-size="11" fill="#475569">75%</text>
+  <line x1="70" y1="92.0" x2="444" y2="92.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="64" y="96.0" text-anchor="end" font-size="11" fill="#475569">100%</text>
+  <polygon points="70,304.0 70.0,304.0 70.7,284.7 73.3,256.9 76.7,240.2 83.4,213.9 90.0,194.2 103.4,168.1 120.1,145.4 136.8,130.2 170.2,111.5 203.6,101.8 444.0,92.0 444.0,304.0" fill="#2563eb" opacity="0.12"/>
+  <polyline points="70.0,304.0 70.7,284.7 73.3,256.9 76.7,240.2 83.4,213.9 90.0,194.2 103.4,168.1 120.1,145.4 136.8,130.2 170.2,111.5 203.6,101.8 444.0,92.0" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+  <circle cx="76.7" cy="240.2" r="4" fill="#2563eb"/>
+  <circle cx="83.4" cy="213.9" r="4" fill="#2563eb"/>
+  <text x="90.4" y="217.9" font-size="11" fill="#0f172a">Top 20: 42.5%</text>
+  <circle cx="103.4" cy="168.1" r="4" fill="#2563eb"/>
+  <text x="110.4" y="172.1" font-size="11" fill="#0f172a">Top 50: 64.1%</text>
+  <text x="70.0" y="330" text-anchor="middle" font-size="11" fill="#475569">0</text>
+  <text x="103.4" y="330" text-anchor="middle" font-size="11" fill="#475569">50</text>
+  <text x="170.2" y="330" text-anchor="middle" font-size="11" fill="#475569">150</text>
+  <text x="444.0" y="330" text-anchor="middle" font-size="11" fill="#475569">560</text>
+  <text x="257.0" y="345" text-anchor="middle" font-size="11" fill="#475569">Top N Modules (&lt;5s: 72.0%)</text>
+  <text x="536" y="76" font-size="13" font-weight="600" fill="#0f172a">E2E Suite Pareto (212 mods · 9,774s)</text>
+  <line x1="536" y1="304.0" x2="910" y2="304.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="530" y="308.0" text-anchor="end" font-size="11" fill="#475569">0%</text>
+  <line x1="536" y1="251.0" x2="910" y2="251.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="530" y="255.0" text-anchor="end" font-size="11" fill="#475569">25%</text>
+  <line x1="536" y1="198.0" x2="910" y2="198.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="530" y="202.0" text-anchor="end" font-size="11" fill="#475569">50%</text>
+  <line x1="536" y1="145.0" x2="910" y2="145.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="530" y="149.0" text-anchor="end" font-size="11" fill="#475569">75%</text>
+  <line x1="536" y1="92.0" x2="910" y2="92.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="530" y="96.0" text-anchor="end" font-size="11" fill="#475569">100%</text>
+  <polygon points="536,304.0 536.0,304.0 537.8,294.0 544.8,258.0 553.6,227.3 571.3,190.4 588.9,164.9 624.2,135.9 668.3,114.7 712.4,102.8 800.6,93.5 888.8,92.0 910.0,92.0 910.0,304.0" fill="#7c3aed" opacity="0.12"/>
+  <polyline points="536.0,304.0 537.8,294.0 544.8,258.0 553.6,227.3 571.3,190.4 588.9,164.9 624.2,135.9 668.3,114.7 712.4,102.8 800.6,93.5 888.8,92.0 910.0,92.0" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+  <circle cx="553.6" cy="227.3" r="4" fill="#7c3aed"/>
+  <circle cx="571.3" cy="190.4" r="4" fill="#7c3aed"/>
+  <text x="578.3" y="194.4" font-size="11" fill="#0f172a">Top 20: 53.6%</text>
+  <circle cx="624.2" cy="135.9" r="4" fill="#7c3aed"/>
+  <text x="631.2" y="139.9" font-size="11" fill="#0f172a">Top 50: 79.3%</text>
+  <text x="536.0" y="330" text-anchor="middle" font-size="11" fill="#475569">0</text>
+  <text x="624.2" y="330" text-anchor="middle" font-size="11" fill="#475569">50</text>
+  <text x="712.4" y="330" text-anchor="middle" font-size="11" fill="#475569">100</text>
+  <text x="910.0" y="330" text-anchor="middle" font-size="11" fill="#475569">212</text>
+  <text x="723.0" y="345" text-anchor="middle" font-size="11" fill="#475569">Top N Modules (&lt;5s: 30.7%)</text>
+</svg>

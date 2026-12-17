@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="518" viewBox="0 0 960 518" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+  <rect x="0.5" y="0.5" width="959" height="517" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="24" y="32" font-size="16" font-weight="600" fill="#0f172a">E2E Suite Top 15 Slowest Modules (Passing Run 49696364507, unit 3.11 / e2e 3.12)</text>
+  <text x="24" y="52" font-size="12" fill="#475569">Total 9,774 CPU-s across 2,486 cases (0 fail)</text>
+  <text x="300" y="88" text-anchor="end" font-size="12" fill="#0f172a">test_applicability_selection</text>
+  <rect x="310" y="76" width="440" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="310" y="76" width="440.0" height="16" rx="3" fill="#2563eb"/>
+  <text x="758.0" y="88" font-size="12" fill="#475569">461s (48c, 9.6s/c)</text>
+  <text x="300" y="116" text-anchor="end" font-size="12" fill="#0f172a">test_worker_logging</text>
+  <rect x="310" y="104" width="440" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="310" y="104" width="437.5" height="16" rx="3" fill="#0891b2"/>
+  <text x="755.5" y="116" font-size="12" fill="#475569">458s (46c, 9.9s/c)</text>
+  <text x="300" y="144" text-anchor="end" font-size="12" fill="#0f172a">test_portable_archive</text>
+  <rect x="310" y="132" width="440" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="310" y="132" width="415.0" height="16" rx="3" fill="#7c3aed"/>
+  <text x="733.0" y="144" font-size="12" fill="#475569">434s (186c, 2.3s/c)</text>
+  <text x="300" y="172" text-anchor="end" font-size="12" fill="#0f172a">test_access_control_regressions</text>
+  <rect x="310" y="160" width="440" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="310" y="160" width="398.1" height="16" rx="3" fill="#059669"/>
+  <text x="716.1" y="172" font-size="12" fill="#475569">417s (65c, 6.4s/c)</text>
+  <text x="300" y="200" text-anchor="end" font-size="12" fill="#0f172a">test_context_check_authorization</text>
+  <rect x="310" y="188" width="440" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="310" y="188" width="336.0" height="16" rx="3" fill="#d97706"/>
+  <text x="654.0" y="200" font-size="12" fill="#475569">352s (50c, 7.0s/c)</text>
+  <text x="300" y="228" text-anchor="end" font-size="12" fill="#0f172a">test_gateway_http1_lifecycle</text>
+  <rect x="310" y="216" width="440" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="310" y="216" width="322.2" height="16" rx="3" fill="#dc2626"/>
+  <text x="640.2" y="228" font-size="12" fill="#475569">337s (10c, 33.7s/c)</text>
+  <text x="300" y="256" text-anchor="end" font-size="12" fill="#0f172a">test_access_ownership_migration</text>
+  <rect x="310" y="244" width="440" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="310" y="244" width="291.3" height="16" rx="3" fill="#4f46e5"/>
+  <text x="609.3" y="256" font-size="12" fill="#475569">305s (45c, 6.8s/c)</text>
+  <text x="300" y="284" text-anchor="end" font-size="12" fill="#0f172a">test_topic_search_authorization_snapshot</text>
+  <rect x="310" y="272" width="440" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="310" y="272" width="289.0" height="16" rx="3" fill="#0d9488"/>
+  <text x="607.0" y="284" font-size="12" fill="#475569">302s (68c, 4.5s/c)</text>
+  <text x="300" y="312" text-anchor="end" font-size="12" fill="#0f172a">test_dashboard_source_consumption</text>
+  <rect x="310" y="300" width="440" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="310" y="300" width="244.1" height="16" rx="3" fill="#2563eb"/>
+  <text x="562.1" y="312" font-size="12" fill="#475569">256s (43c, 5.9s/c)</text>
+  <text x="300" y="340" text-anchor="end" font-size="12" fill="#0f172a">test_topic_memory_generic_api</text>
+  <rect x="310" y="328" width="440" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="310" y="328" width="206.9" height="16" rx="3" fill="#0891b2"/>
+  <text x="524.9" y="340" font-size="12" fill="#475569">217s (34c, 6.4s/c)</text>
+  <text x="300" y="368" text-anchor="end" font-size="12" fill="#0f172a">test_access_control_http</text>
+  <rect x="310" y="356" width="440" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="310" y="356" width="197.8" height="16" rx="3" fill="#7c3aed"/>
+  <text x="515.8" y="368" font-size="12" fill="#475569">207s (18c, 11.5s/c)</text>
+  <text x="300" y="396" text-anchor="end" font-size="12" fill="#0f172a">test_managed_database_admission</text>
+  <rect x="310" y="384" width="440" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="310" y="384" width="189.4" height="16" rx="3" fill="#059669"/>
+  <text x="507.4" y="396" font-size="12" fill="#475569">198s (15c, 13.2s/c)</text>
+  <text x="300" y="424" text-anchor="end" font-size="12" fill="#0f172a">test_gateway_authentication</text>
+  <rect x="310" y="412" width="440" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="310" y="412" width="180.0" height="16" rx="3" fill="#d97706"/>
+  <text x="498.0" y="424" font-size="12" fill="#475569">188s (34c, 5.5s/c)</text>
+  <text x="300" y="452" text-anchor="end" font-size="12" fill="#0f172a">test_artifact_dreaming</text>
+  <rect x="310" y="440" width="440" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="310" y="440" width="174.0" height="16" rx="3" fill="#dc2626"/>
+  <text x="492.0" y="452" font-size="12" fill="#475569">182s (178c, 1.0s/c)</text>
+  <text x="300" y="480" text-anchor="end" font-size="12" fill="#0f172a">test_codex_service_chain</text>
+  <rect x="310" y="468" width="440" height="16" rx="3" fill="#f8fafc"/>
+  <rect x="310" y="468" width="169.9" height="16" rx="3" fill="#4f46e5"/>
+  <text x="487.9" y="480" font-size="12" fill="#475569">178s (13c, 13.7s/c)</text>
+</svg>

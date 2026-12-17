@@ -1,10 +1,10 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "label": "2026-12-17-baseline",
   "repository": "oceanbase/powercontext",
   "issue": 3344,
-  "captured_at": "2026-12-17T12:54:28.400104+00:00",
-  "notes": "Initial baseline before Issue #3344 Phase 1 cleanup (Master run 49548030638 + Dec 17 PR #3347 JUnit run 50048406495)",
+  "captured_at": "2026-12-17T13:08:21.932431+00:00",
+  "notes": "Repo-wide PR cohort baseline (excluding #3347) + clean passing JUnit run + Master run 49548030638",
   "master_run": {
     "run_id": 49548030638,
     "label": "master push (success)",
@@ -667,1884 +667,2291 @@
       }
     ]
   },
-  "pr_run": {
-    "run_id": 50048406495,
-    "label": "PR #3347 full-matrix",
-    "total_jobs": 56,
-    "executed_jobs": 17,
-    "skipped_jobs": 38,
-    "wall_min": 33.0,
-    "total_exec_min": 115.3,
-    "total_queue_min": 177.5,
-    "jobs": [
+  "pr_cohort": {
+    "window_start": "2026-12-15T16:39",
+    "window_end": "2026-12-17T11:51",
+    "total_completed_runs": 75,
+    "success_runs": 39,
+    "failure_runs": 36,
+    "detailed_success_sample": 37,
+    "all_completed_wall": {
+      "p25_min": 11.6,
+      "p50_min": 20.8,
+      "p75_min": 54.9,
+      "p90_min": 79.6,
+      "max_min": 134.2
+    },
+    "success_wall": {
+      "p25_min": 18.4,
+      "p50_min": 31.6,
+      "p75_min": 63.8,
+      "p90_min": 99.9,
+      "max_min": 134.2
+    },
+    "failure_wall": {
+      "p50_min": 8.8,
+      "p90_min": 63.1
+    },
+    "by_tier": [
       {
-        "name": "tests (3.14, e2e, shard 0)",
-        "conclusion": "success",
-        "runner_name": "powercontext-ci-python-runner-msqlg",
-        "queue_min": 20.45,
-        "run_min": 7.97,
-        "q_start_min": 3.9,
-        "run_start_min": 24.35,
-        "end_min": 32.32
+        "tier": "Docs / Non-Python PR (0 Py jobs)",
+        "count": 11,
+        "share_pct": 29.7,
+        "wall_p50_min": 18.4,
+        "wall_p75_min": 21.4,
+        "wall_p90_min": 29.4,
+        "wall_max_min": 34.0,
+        "median_executed_jobs": 6,
+        "total_queue_p50_min": 3.2,
+        "total_exec_p50_min": 19.0
       },
       {
-        "name": "tests (3.12, e2e, shard 0)",
-        "conclusion": "success",
-        "runner_name": "powercontext-ci-python-runner-gbkgk",
-        "queue_min": 16.23,
-        "run_min": 12.12,
-        "q_start_min": 3.9,
-        "run_start_min": 20.13,
-        "end_min": 32.25
+        "tier": "Scoped Python PR (4 Py jobs)",
+        "count": 13,
+        "share_pct": 35.1,
+        "wall_p50_min": 34.1,
+        "wall_p75_min": 46.3,
+        "wall_p90_min": 94.6,
+        "wall_max_min": 127.1,
+        "median_executed_jobs": 55,
+        "total_queue_p50_min": 5.8,
+        "total_exec_p50_min": 352.8
       },
       {
-        "name": "tests (3.13, e2e, shard 0)",
-        "conclusion": "success",
-        "runner_name": "powercontext-ci-python-runner-tg9pn",
-        "queue_min": 14.67,
-        "run_min": 9.73,
-        "q_start_min": 3.9,
-        "run_start_min": 18.57,
-        "end_min": 28.3
+        "tier": "Full-matrix PR (12 Py jobs)",
+        "count": 13,
+        "share_pct": 35.1,
+        "wall_p50_min": 74.2,
+        "wall_p75_min": 87.0,
+        "wall_p90_min": 104.8,
+        "wall_max_min": 134.2,
+        "median_executed_jobs": 64,
+        "total_queue_p50_min": 243.5,
+        "total_exec_p50_min": 432.2
+      }
+    ],
+    "by_job_family": [
+      {
+        "family": "gateway-validation",
+        "samples": 6,
+        "queue_p50_min": 0.9,
+        "queue_p90_min": 8.0,
+        "run_p50_min": 15.9,
+        "run_p90_min": 19.2,
+        "total_p50_min": 18.3,
+        "total_p90_min": 24.1
       },
       {
-        "name": "tests (3.11, e2e, shard 0)",
-        "conclusion": "success",
-        "runner_name": "powercontext-ci-python-runner-czbhq",
-        "queue_min": 13.72,
-        "run_min": 10.6,
-        "q_start_min": 3.9,
-        "run_start_min": 17.62,
-        "end_min": 28.22
+        "family": "desktop-validation",
+        "samples": 96,
+        "queue_p50_min": 0.1,
+        "queue_p90_min": 8.7,
+        "run_p50_min": 16.0,
+        "run_p90_min": 26.2,
+        "total_p50_min": 16.9,
+        "total_p90_min": 32.4
       },
       {
-        "name": "tests (3.12, e2e, shard 1)",
-        "conclusion": "success",
-        "runner_name": "powercontext-ci-python-runner-lfd94",
-        "queue_min": 17.12,
-        "run_min": 7.18,
-        "q_start_min": 3.9,
-        "run_start_min": 21.02,
-        "end_min": 28.2
+        "family": "windows-unit-portability",
+        "samples": 26,
+        "queue_p50_min": 0.0,
+        "queue_p90_min": 0.0,
+        "run_p50_min": 15.9,
+        "run_p90_min": 17.9,
+        "total_p50_min": 15.9,
+        "total_p90_min": 17.9
       },
       {
-        "name": "tests (3.13, unit)",
-        "conclusion": "failure",
-        "runner_name": "powercontext-ci-python-runner-cxrtx",
-        "queue_min": 14.7,
-        "run_min": 9.12,
-        "q_start_min": 3.9,
-        "run_start_min": 18.6,
-        "end_min": 27.72
+        "family": "tests (e2e, shard 0)",
+        "samples": 65,
+        "queue_p50_min": 0.6,
+        "queue_p90_min": 37.1,
+        "run_p50_min": 9.7,
+        "run_p90_min": 13.1,
+        "total_p50_min": 13.8,
+        "total_p90_min": 46.8
       },
       {
-        "name": "tests (3.14, unit)",
-        "conclusion": "failure",
-        "runner_name": "powercontext-ci-python-runner-7hcb9",
-        "queue_min": 15.47,
-        "run_min": 7.72,
-        "q_start_min": 3.9,
-        "run_start_min": 19.37,
-        "end_min": 27.08
+        "family": "managed-resource-candidates",
+        "samples": 132,
+        "queue_p50_min": 0.1,
+        "queue_p90_min": 16.8,
+        "run_p50_min": 8.8,
+        "run_p90_min": 20.2,
+        "total_p50_min": 12.9,
+        "total_p90_min": 34.2
       },
       {
-        "name": "tests (3.11, unit)",
-        "conclusion": "failure",
-        "runner_name": "powercontext-ci-python-runner-29ngc",
-        "queue_min": 12.7,
-        "run_min": 9.87,
-        "q_start_min": 3.9,
-        "run_start_min": 16.6,
-        "end_min": 26.47
+        "family": "tests (unit)",
+        "samples": 78,
+        "queue_p50_min": 0.5,
+        "queue_p90_min": 34.3,
+        "run_p50_min": 9.8,
+        "run_p90_min": 13.0,
+        "total_p50_min": 12.5,
+        "total_p90_min": 45.6
       },
       {
-        "name": "tests (3.12, unit)",
-        "conclusion": "failure",
-        "runner_name": "powercontext-ci-python-runner-852sx",
-        "queue_min": 10.75,
-        "run_min": 11.12,
-        "q_start_min": 3.9,
-        "run_start_min": 14.65,
-        "end_min": 25.77
+        "family": "tests (e2e, shard 1)",
+        "samples": 65,
+        "queue_p50_min": 3.6,
+        "queue_p90_min": 39.0,
+        "run_p50_min": 5.8,
+        "run_p90_min": 8.9,
+        "total_p50_min": 10.4,
+        "total_p90_min": 43.3
       },
       {
-        "name": "tests (3.14, e2e, shard 1)",
-        "conclusion": "success",
-        "runner_name": "powercontext-ci-python-runner-ptxts",
-        "queue_min": 14.43,
-        "run_min": 5.87,
-        "q_start_min": 3.9,
-        "run_start_min": 18.33,
-        "end_min": 24.2
+        "family": "check-website",
+        "samples": 32,
+        "queue_p50_min": 0.4,
+        "queue_p90_min": 0.5,
+        "run_p50_min": 9.2,
+        "run_p90_min": 11.2,
+        "total_p50_min": 9.6,
+        "total_p90_min": 11.7
       },
       {
-        "name": "tests (3.13, e2e, shard 1)",
-        "conclusion": "success",
-        "runner_name": "powercontext-ci-python-runner-whd2v",
-        "queue_min": 13.95,
-        "run_min": 5.33,
-        "q_start_min": 3.9,
-        "run_start_min": 17.85,
-        "end_min": 23.18
+        "family": "script-installation",
+        "samples": 75,
+        "queue_p50_min": 0.0,
+        "queue_p90_min": 5.4,
+        "run_p50_min": 8.2,
+        "run_p90_min": 10.6,
+        "total_p50_min": 8.9,
+        "total_p90_min": 14.2
       },
       {
-        "name": "tests (3.11, e2e, shard 1)",
-        "conclusion": "success",
-        "runner_name": "powercontext-ci-python-runner-gzt2b",
-        "queue_min": 10.53,
-        "run_min": 3.97,
-        "q_start_min": 3.9,
-        "run_start_min": 14.43,
-        "end_min": 18.4
+        "family": "native-service",
+        "samples": 66,
+        "queue_p50_min": 0.0,
+        "queue_p90_min": 5.1,
+        "run_p50_min": 5.5,
+        "run_p90_min": 10.3,
+        "total_p50_min": 6.6,
+        "total_p90_min": 11.1
       },
       {
-        "name": "check-website",
-        "conclusion": "success",
-        "runner_name": "powercontext-ci-standard-runner-p55j9",
-        "queue_min": 0.43,
-        "run_min": 8.88,
-        "q_start_min": 3.9,
-        "run_start_min": 4.33,
-        "end_min": 13.22
+        "family": "knowledge-base",
+        "samples": 5,
+        "queue_p50_min": 0.5,
+        "queue_p90_min": 0.5,
+        "run_p50_min": 6.2,
+        "run_p90_min": 6.8,
+        "total_p50_min": 6.2,
+        "total_p90_min": 7.0
       },
       {
-        "name": "CI preflight",
-        "conclusion": "success",
-        "runner_name": "powercontext-ci-light-runner-qjq2g",
-        "queue_min": 0.45,
-        "run_min": 3.45,
-        "q_start_min": 0.0,
-        "run_start_min": 0.45,
-        "end_min": 3.9
+        "family": "harness-validation",
+        "samples": 44,
+        "queue_p50_min": 0.5,
+        "queue_p90_min": 1.8,
+        "run_p50_min": 4.9,
+        "run_p90_min": 6.0,
+        "total_p50_min": 5.2,
+        "total_p90_min": 7.1
       },
       {
-        "name": "docs-tests",
-        "conclusion": "success",
-        "runner_name": "powercontext-ci-light-runner-9qmmc",
-        "queue_min": 1.35,
-        "run_min": 1.18,
-        "q_start_min": 3.9,
-        "run_start_min": 5.25,
-        "end_min": 6.43
+        "family": "host / package suites",
+        "samples": 358,
+        "queue_p50_min": 0.5,
+        "queue_p90_min": 1.7,
+        "run_p50_min": 4.0,
+        "run_p90_min": 8.1,
+        "total_p50_min": 4.6,
+        "total_p90_min": 9.3
       },
       {
-        "name": "website-link-validation-windows",
-        "conclusion": "success",
-        "runner_name": "GitHub Actions 1000248836",
-        "queue_min": 0.05,
-        "run_min": 1.07,
-        "q_start_min": 3.9,
-        "run_start_min": 3.95,
-        "end_min": 5.02
+        "family": "upgrade-acceptance",
+        "samples": 132,
+        "queue_p50_min": 0.5,
+        "queue_p90_min": 1.4,
+        "run_p50_min": 3.8,
+        "run_p90_min": 4.9,
+        "total_p50_min": 4.1,
+        "total_p90_min": 5.9
       },
       {
-        "name": "Upgrade release gate",
-        "conclusion": "failure",
-        "runner_name": "powercontext-ci-light-runner-tq7ln",
-        "queue_min": 0.5,
-        "run_min": 0.18,
-        "q_start_min": 32.33,
-        "run_start_min": 32.83,
-        "end_min": 33.02
+        "family": "CI preflight",
+        "samples": 37,
+        "queue_p50_min": 0.5,
+        "queue_p90_min": 0.6,
+        "run_p50_min": 3.2,
+        "run_p90_min": 3.7,
+        "total_p50_min": 3.5,
+        "total_p90_min": 4.1
+      }
+    ],
+    "sampled_runs": [
+      {
+        "id": 50030288260,
+        "created_at": "2026-12-17T10:20",
+        "tier": "Docs / Non-Python PR (0 Py jobs)",
+        "wall_min": 12.9,
+        "executed_jobs": 6,
+        "total_queue_min": 3.1,
+        "total_exec_min": 13.6,
+        "title": "docs(rfc): propose vector and hybrid search for Experience"
+      },
+      {
+        "id": 49951682399,
+        "created_at": "2026-12-17T01:33",
+        "tier": "Scoped Python PR (4 Py jobs)",
+        "wall_min": 47.2,
+        "executed_jobs": 55,
+        "total_queue_min": 44.9,
+        "total_exec_min": 360.9,
+        "title": "feat(ops): discover default Codex and MiniMax Code configurations offlin"
+      },
+      {
+        "id": 49949140410,
+        "created_at": "2026-12-17T01:16",
+        "tier": "Docs / Non-Python PR (0 Py jobs)",
+        "wall_min": 18.6,
+        "executed_jobs": 6,
+        "total_queue_min": 7.6,
+        "total_exec_min": 17.7,
+        "title": "docs(blog): add WorkBuddy PowerContext integration post (draft)"
+      },
+      {
+        "id": 49864814820,
+        "created_at": "2026-12-16T17:53",
+        "tier": "Scoped Python PR (4 Py jobs)",
+        "wall_min": 34.1,
+        "executed_jobs": 14,
+        "total_queue_min": 8.0,
+        "total_exec_min": 90.1,
+        "title": "fix(pi): report a rejected configuration"
+      },
+      {
+        "id": 49852669930,
+        "created_at": "2026-12-16T16:57",
+        "tier": "Scoped Python PR (4 Py jobs)",
+        "wall_min": 31.6,
+        "executed_jobs": 14,
+        "total_queue_min": 5.5,
+        "total_exec_min": 88.2,
+        "title": "fix(pi): report a rejected configuration"
+      },
+      {
+        "id": 49848702972,
+        "created_at": "2026-12-16T16:38",
+        "tier": "Full-matrix PR (12 Py jobs)",
+        "wall_min": 63.8,
+        "executed_jobs": 64,
+        "total_queue_min": 112.2,
+        "total_exec_min": 433.7,
+        "title": "feat(cli): add pc link --write, pc unlink and reversible ledger"
+      },
+      {
+        "id": 49847357049,
+        "created_at": "2026-12-16T16:32",
+        "tier": "Docs / Non-Python PR (0 Py jobs)",
+        "wall_min": 18.4,
+        "executed_jobs": 10,
+        "total_queue_min": 0.5,
+        "total_exec_min": 94.3,
+        "title": "feat(desktop): show Agent cards and host-specific setup prompts"
+      },
+      {
+        "id": 49847250574,
+        "created_at": "2026-12-16T16:32",
+        "tier": "Docs / Non-Python PR (0 Py jobs)",
+        "wall_min": 17.1,
+        "executed_jobs": 6,
+        "total_queue_min": 2.5,
+        "total_exec_min": 18.0,
+        "title": "docs(rfc): attribute memory operations to verified Agent installations"
+      },
+      {
+        "id": 49833239806,
+        "created_at": "2026-12-16T15:29",
+        "tier": "Scoped Python PR (4 Py jobs)",
+        "wall_min": 30.8,
+        "executed_jobs": 57,
+        "total_queue_min": 16.4,
+        "total_exec_min": 428.7,
+        "title": "feat(dashboard): show passive Artifact operation outcomes"
+      },
+      {
+        "id": 49817972858,
+        "created_at": "2026-12-16T14:19",
+        "tier": "Full-matrix PR (12 Py jobs)",
+        "wall_min": 15.6,
+        "executed_jobs": 74,
+        "total_queue_min": 10.7,
+        "total_exec_min": 475.3,
+        "title": "feat(gateway): add reproducible baseline benchmark"
+      },
+      {
+        "id": 49797012651,
+        "created_at": "2026-12-16T12:30",
+        "tier": "Full-matrix PR (12 Py jobs)",
+        "wall_min": 54.0,
+        "executed_jobs": 74,
+        "total_queue_min": 78.6,
+        "total_exec_min": 490.1,
+        "title": "feat(gateway): add reproducible baseline benchmark"
+      },
+      {
+        "id": 49794021532,
+        "created_at": "2026-12-16T12:14",
+        "tier": "Docs / Non-Python PR (0 Py jobs)",
+        "wall_min": 29.4,
+        "executed_jobs": 7,
+        "total_queue_min": 8.5,
+        "total_exec_min": 33.2,
+        "title": "feat(gateway): route named upstream channels in one process"
+      },
+      {
+        "id": 49791621144,
+        "created_at": "2026-12-16T12:00",
+        "tier": "Scoped Python PR (4 Py jobs)",
+        "wall_min": 24.6,
+        "executed_jobs": 56,
+        "total_queue_min": 0.5,
+        "total_exec_min": 352.8,
+        "title": "fix(seekdb): allow read-only diagnostics of empty targets on read-only p"
+      },
+      {
+        "id": 49791017613,
+        "created_at": "2026-12-16T11:57",
+        "tier": "Scoped Python PR (4 Py jobs)",
+        "wall_min": 35.0,
+        "executed_jobs": 16,
+        "total_queue_min": 5.8,
+        "total_exec_min": 107.3,
+        "title": "docs(docker): document building images from source archives"
+      },
+      {
+        "id": 49771665496,
+        "created_at": "2026-12-16T10:09",
+        "tier": "Scoped Python PR (4 Py jobs)",
+        "wall_min": 16.2,
+        "executed_jobs": 58,
+        "total_queue_min": 0.7,
+        "total_exec_min": 428.4,
+        "title": "feat(knowledge-base): improve structured chunking, indexing, and progres"
+      },
+      {
+        "id": 49756741780,
+        "created_at": "2026-12-16T08:46",
+        "tier": "Scoped Python PR (4 Py jobs)",
+        "wall_min": 15.4,
+        "executed_jobs": 56,
+        "total_queue_min": 0.6,
+        "total_exec_min": 381.5,
+        "title": "fix(desktop): harden managed local service polling and restart recovery"
+      },
+      {
+        "id": 49756736956,
+        "created_at": "2026-12-16T08:46",
+        "tier": "Docs / Non-Python PR (0 Py jobs)",
+        "wall_min": 34.0,
+        "executed_jobs": 7,
+        "total_queue_min": 2.8,
+        "total_exec_min": 82.1,
+        "title": "feat(desktop): support creating and renaming memory spaces"
+      },
+      {
+        "id": 49727687299,
+        "created_at": "2026-12-16T05:35",
+        "tier": "Scoped Python PR (4 Py jobs)",
+        "wall_min": 40.8,
+        "executed_jobs": 55,
+        "total_queue_min": 0.6,
+        "total_exec_min": 369.3,
+        "title": "fix(openclaw): restart the Gateway when a repeat setup replaces the plug"
+      },
+      {
+        "id": 49721355286,
+        "created_at": "2026-12-16T04:49",
+        "tier": "Full-matrix PR (12 Py jobs)",
+        "wall_min": 87.0,
+        "executed_jobs": 64,
+        "total_queue_min": 319.0,
+        "total_exec_min": 428.8,
+        "title": "feat(cli): add coordinated pc update with db-migrate confirmation and ro"
+      },
+      {
+        "id": 49720101177,
+        "created_at": "2026-12-16T04:40",
+        "tier": "Full-matrix PR (12 Py jobs)",
+        "wall_min": 26.6,
+        "executed_jobs": 64,
+        "total_queue_min": 0.6,
+        "total_exec_min": 462.6,
+        "title": "feat(cli): add Gateway service manager and pc up/down/dashboard"
+      },
+      {
+        "id": 49719790157,
+        "created_at": "2026-12-16T04:37",
+        "tier": "Scoped Python PR (4 Py jobs)",
+        "wall_min": 106.4,
+        "executed_jobs": 55,
+        "total_queue_min": 222.4,
+        "total_exec_min": 344.2,
+        "title": "feat(cli): add TTY-only deprecation notices and install.sh pc collision "
+      },
+      {
+        "id": 49719769127,
+        "created_at": "2026-12-16T04:37",
+        "tier": "Docs / Non-Python PR (0 Py jobs)",
+        "wall_min": 20.8,
+        "executed_jobs": 8,
+        "total_queue_min": 11.4,
+        "total_exec_min": 32.8,
+        "title": "feat(docker): add Gateway Dockerfile and Core+Gateway UDS compose"
+      },
+      {
+        "id": 49719537443,
+        "created_at": "2026-12-16T04:35",
+        "tier": "Full-matrix PR (12 Py jobs)",
+        "wall_min": 26.9,
+        "executed_jobs": 64,
+        "total_queue_min": 0.5,
+        "total_exec_min": 414.9,
+        "title": "feat(cli): add pc link --write, pc unlink and reversible ledger"
+      },
+      {
+        "id": 49714612949,
+        "created_at": "2026-12-16T04:00",
+        "tier": "Full-matrix PR (12 Py jobs)",
+        "wall_min": 83.0,
+        "executed_jobs": 74,
+        "total_queue_min": 243.5,
+        "total_exec_min": 532.2,
+        "title": "feat(gateway): bind Core execution identity and report model readiness"
+      },
+      {
+        "id": 49711817142,
+        "created_at": "2026-12-16T03:39",
+        "tier": "Docs / Non-Python PR (0 Py jobs)",
+        "wall_min": 13.9,
+        "executed_jobs": 6,
+        "total_queue_min": 2.1,
+        "total_exec_min": 15.0,
+        "title": "docs(rfc): propose vector and hybrid search for Experience"
+      },
+      {
+        "id": 49709752104,
+        "created_at": "2026-12-16T03:24",
+        "tier": "Scoped Python PR (4 Py jobs)",
+        "wall_min": 46.3,
+        "executed_jobs": 8,
+        "total_queue_min": 54.6,
+        "total_exec_min": 49.5,
+        "title": "test(server): cover task outcome validation with access control enabled"
+      },
+      {
+        "id": 49704602751,
+        "created_at": "2026-12-16T02:48",
+        "tier": "Scoped Python PR (4 Py jobs)",
+        "wall_min": 127.1,
+        "executed_jobs": 58,
+        "total_queue_min": 359.5,
+        "total_exec_min": 393.4,
+        "title": "feat(server): add shared organization accounts and scoped access"
+      },
+      {
+        "id": 49701168801,
+        "created_at": "2026-12-16T02:24",
+        "tier": "Full-matrix PR (12 Py jobs)",
+        "wall_min": 107.1,
+        "executed_jobs": 64,
+        "total_queue_min": 679.8,
+        "total_exec_min": 396.3,
+        "title": "feat(cli): add pc link --write, pc unlink and reversible ledger"
+      },
+      {
+        "id": 49701058919,
+        "created_at": "2026-12-16T02:23",
+        "tier": "Full-matrix PR (12 Py jobs)",
+        "wall_min": 134.2,
+        "executed_jobs": 64,
+        "total_queue_min": 615.3,
+        "total_exec_min": 385.6,
+        "title": "feat(cli): add Gateway service manager and pc up/down/dashboard"
+      },
+      {
+        "id": 49700900255,
+        "created_at": "2026-12-16T02:22",
+        "tier": "Full-matrix PR (12 Py jobs)",
+        "wall_min": 95.6,
+        "executed_jobs": 64,
+        "total_queue_min": 454.9,
+        "total_exec_min": 379.3,
+        "title": "feat(cli): add pc gateway config with optional Core sharing"
+      },
+      {
+        "id": 49700784375,
+        "created_at": "2026-12-16T02:21",
+        "tier": "Full-matrix PR (12 Py jobs)",
+        "wall_min": 81.3,
+        "executed_jobs": 64,
+        "total_queue_min": 306.8,
+        "total_exec_min": 396.3,
+        "title": "feat(cli): add zero-invasive pc link with prompt and skill templates"
+      },
+      {
+        "id": 49699798920,
+        "created_at": "2026-12-16T02:14",
+        "tier": "Full-matrix PR (12 Py jobs)",
+        "wall_min": 74.2,
+        "executed_jobs": 74,
+        "total_queue_min": 273.7,
+        "total_exec_min": 437.9,
+        "title": "perf(gateway): preserve prompt prefixes and share managed context prepar"
+      },
+      {
+        "id": 49696364507,
+        "created_at": "2026-12-16T01:51",
+        "tier": "Full-matrix PR (12 Py jobs)",
+        "wall_min": 63.8,
+        "executed_jobs": 64,
+        "total_queue_min": 106.0,
+        "total_exec_min": 432.2,
+        "title": "feat(cli): add isolated pc entry point and read-only pc status"
+      },
+      {
+        "id": 49694499576,
+        "created_at": "2026-12-16T01:38",
+        "tier": "Scoped Python PR (4 Py jobs)",
+        "wall_min": 18.3,
+        "executed_jobs": 55,
+        "total_queue_min": 5.1,
+        "total_exec_min": 324.9,
+        "title": "feat(cli): add TTY-only deprecation notices and install.sh pc collision "
+      },
+      {
+        "id": 49687890756,
+        "created_at": "2026-12-16T00:54",
+        "tier": "Docs / Non-Python PR (0 Py jobs)",
+        "wall_min": 14.0,
+        "executed_jobs": 8,
+        "total_queue_min": 4.4,
+        "total_exec_min": 31.0,
+        "title": "feat(docker): add Gateway Dockerfile and Core+Gateway UDS compose"
+      },
+      {
+        "id": 49687818336,
+        "created_at": "2026-12-16T00:54",
+        "tier": "Docs / Non-Python PR (0 Py jobs)",
+        "wall_min": 21.9,
+        "executed_jobs": 4,
+        "total_queue_min": 3.6,
+        "total_exec_min": 19.0,
+        "title": "feat(gateway): accept PC_GATEWAY_INJECTION=conversations"
+      },
+      {
+        "id": 49656643225,
+        "created_at": "2026-12-15T21:53",
+        "tier": "Docs / Non-Python PR (0 Py jobs)",
+        "wall_min": 14.5,
+        "executed_jobs": 6,
+        "total_queue_min": 3.2,
+        "total_exec_min": 15.0,
+        "title": "docs(website): add the Antigravity platform icon"
       }
     ]
   },
   "junit": {
-    "source_run_id": 50048406495,
-    "python_version": "3.12",
+    "source_run_id": 49696364507,
+    "source_desc": "passing run 49696364507 (python-tests-3.11-unit-0-1, python-tests-3.12-e2e-0-1, python-tests-3.12-e2e-1-1)",
+    "python_version": "unit 3.11 / e2e 3.12",
     "runner_hw": {
       "cpu_count": 32,
-      "mem_total_gb": 230.2
+      "mem_total_gb": 238.8
     },
     "xml_files": {
+      "python-tests-3.11-unit-0-1/unit.xml": {
+        "cases": 12924,
+        "skipped": 381,
+        "failed": 0,
+        "wall_sec": 306.7,
+        "wall_min": 5.11,
+        "cpu_sec": 4391.8,
+        "eff_parallelism": 14.32
+      },
       "python-tests-3.12-e2e-0-1/e2e.xml": {
-        "cases": 1265,
+        "cases": 1267,
         "skipped": 365,
         "failed": 0,
-        "wall_sec": 453.1,
-        "wall_min": 7.55,
-        "cpu_sec": 5724.2,
-        "eff_parallelism": 12.63
+        "wall_sec": 310.3,
+        "wall_min": 5.17,
+        "cpu_sec": 3166.2,
+        "eff_parallelism": 10.2
       },
       "python-tests-3.12-e2e-0-1/serial.xml": {
         "cases": 8,
         "skipped": 0,
         "failed": 0,
-        "wall_sec": 186.7,
-        "wall_min": 3.11,
-        "cpu_sec": 177.5,
-        "eff_parallelism": 0.95
+        "wall_sec": 114.6,
+        "wall_min": 1.91,
+        "cpu_sec": 108.1,
+        "eff_parallelism": 0.94
       },
       "python-tests-3.12-e2e-1-1/e2e.xml": {
         "cases": 1211,
-        "skipped": 323,
+        "skipped": 322,
         "failed": 0,
-        "wall_sec": 349.4,
+        "wall_sec": 349.2,
         "wall_min": 5.82,
-        "cpu_sec": 5733.6,
-        "eff_parallelism": 16.41
-      },
-      "python-tests-3.12-unit-0-1/unit.xml": {
-        "cases": 12373,
-        "skipped": 421,
-        "failed": 3,
-        "wall_sec": 607.2,
-        "wall_min": 10.12,
-        "cpu_sec": 11249.0,
-        "eff_parallelism": 18.53
+        "cpu_sec": 6499.9,
+        "eff_parallelism": 18.62
       }
     },
     "serial_cases": [
       {
         "mod": "e2e.test_zcode_service_chain",
         "name": "test_zcode_source_is_processed_and_recalled_in_a_new_session[0-0-False-False-False-False]",
-        "sec": 9.72
+        "sec": 7.24
       },
       {
         "mod": "e2e.test_zcode_service_chain",
         "name": "test_zcode_source_is_processed_and_recalled_in_a_new_session[0-0-True-False-False-False]",
-        "sec": 9.08
+        "sec": 7.5
       },
       {
         "mod": "e2e.test_zcode_service_chain",
         "name": "test_zcode_source_is_processed_and_recalled_in_a_new_session[0-0-True-True-False-False]",
-        "sec": 10.73
+        "sec": 8.28
       },
       {
         "mod": "e2e.test_zcode_service_chain",
         "name": "test_zcode_source_is_processed_and_recalled_in_a_new_session[0-0-False-False-True-False]",
-        "sec": 8.4
+        "sec": 6.62
       },
       {
         "mod": "e2e.test_zcode_service_chain",
         "name": "test_zcode_source_is_processed_and_recalled_in_a_new_session[0-0-False-False-True-True]",
-        "sec": 10.84
+        "sec": 7.31
       },
       {
         "mod": "e2e.test_zcode_service_chain",
         "name": "test_zcode_source_is_processed_and_recalled_in_a_new_session[1.2-0-False-False-False-False]",
-        "sec": 12.87
+        "sec": 8.12
       },
       {
         "mod": "e2e.test_zcode_service_chain",
         "name": "test_zcode_source_is_processed_and_recalled_in_a_new_session[0-3.5-False-False-False-False]",
-        "sec": 16.88
+        "sec": 13.79
       },
       {
         "mod": "e2e.test_local_model_persistence_e2e",
         "name": "test_real_server_model_persistence_generation_embedding_and_migration_gate",
-        "sec": 98.98
+        "sec": 49.26
       }
     ],
     "unit": {
-      "total_cases": 12373,
-      "skipped_cases": 421,
-      "failed_cases": 3,
-      "total_modules": 532,
-      "modules_under_5s": 313,
-      "modules_under_5s_pct": 58.8,
-      "total_cpu_sec": 11249.0,
+      "total_cases": 12924,
+      "skipped_cases": 381,
+      "failed_cases": 0,
+      "total_modules": 560,
+      "modules_under_5s": 403,
+      "modules_under_5s_pct": 72.0,
+      "total_cpu_sec": 4391.8,
       "pareto": [
         {
           "n": 1,
-          "cum_sec": 605.0,
-          "pct": 5.4
+          "cum_sec": 400.7,
+          "pct": 9.1
         },
         {
           "n": 5,
-          "cum_sec": 2291.0,
-          "pct": 20.4
+          "cum_sec": 975.1,
+          "pct": 22.2
         },
         {
           "n": 10,
-          "cum_sec": 3386.4,
+          "cum_sec": 1320.6,
           "pct": 30.1
         },
         {
           "n": 20,
-          "cum_sec": 4737.3,
-          "pct": 42.1
+          "cum_sec": 1865.1,
+          "pct": 42.5
         },
         {
           "n": 30,
-          "cum_sec": 5873.6,
-          "pct": 52.2
+          "cum_sec": 2277.0,
+          "pct": 51.8
         },
         {
           "n": 50,
-          "cum_sec": 7357.8,
-          "pct": 65.4
+          "cum_sec": 2815.3,
+          "pct": 64.1
         },
         {
           "n": 75,
-          "cum_sec": 8570.2,
-          "pct": 76.2
+          "cum_sec": 3284.1,
+          "pct": 74.8
         },
         {
           "n": 100,
-          "cum_sec": 9385.8,
-          "pct": 83.4
+          "cum_sec": 3599.4,
+          "pct": 82.0
         },
         {
           "n": 150,
-          "cum_sec": 10390.0,
-          "pct": 92.4
+          "cum_sec": 3989.9,
+          "pct": 90.8
         },
         {
           "n": 200,
-          "cum_sec": 10845.1,
-          "pct": 96.4
+          "cum_sec": 4192.0,
+          "pct": 95.4
         },
         {
-          "n": 532,
-          "cum_sec": 11249.0,
+          "n": 560,
+          "cum_sec": 4391.8,
           "pct": 100.0
         }
       ],
       "categories": [
         {
+          "cat": "Persistence & Migrations",
+          "sec": 702.0,
+          "pct": 16.0,
+          "mods": 85,
+          "cases": 1434
+        },
+        {
           "cat": "Dashboard (in unit)",
-          "sec": 2115.0,
-          "pct": 18.8,
+          "sec": 650.4,
+          "pct": 14.8,
           "mods": 17,
           "cases": 300
         },
         {
-          "cat": "Persistence & Migrations",
-          "sec": 1747.9,
-          "pct": 15.5,
-          "mods": 85,
-          "cases": 1497
-        },
-        {
           "cat": "CLI / Installer / Ops",
-          "sec": 1632.5,
-          "pct": 14.5,
-          "mods": 72,
-          "cases": 2092
-        },
-        {
-          "cat": "Other Unit",
-          "sec": 1237.5,
-          "pct": 11.0,
+          "sec": 519.6,
+          "pct": 11.8,
           "mods": 74,
-          "cases": 1173
-        },
-        {
-          "cat": "Server / HTTP / Obs",
-          "sec": 922.4,
-          "pct": 8.2,
-          "mods": 39,
-          "cases": 591
+          "cases": 2109
         },
         {
           "cat": "CI / Release / Tooling",
-          "sec": 875.9,
-          "pct": 7.8,
-          "mods": 37,
-          "cases": 1243
+          "sec": 433.9,
+          "pct": 9.9,
+          "mods": 41,
+          "cases": 1319
         },
         {
-          "cat": "Builtin Other",
-          "sec": 761.5,
-          "pct": 6.8,
-          "mods": 24,
-          "cases": 505
-        },
-        {
-          "cat": "Builtin Runtime",
-          "sec": 685.8,
-          "pct": 6.1,
-          "mods": 72,
-          "cases": 1331
+          "cat": "Other Unit",
+          "sec": 411.2,
+          "pct": 9.4,
+          "mods": 77,
+          "cases": 1298
         },
         {
           "cat": "Prompt Privacy Matrix",
-          "sec": 551.1,
-          "pct": 4.9,
+          "sec": 400.7,
+          "pct": 9.1,
           "mods": 1,
           "cases": 690
         },
         {
+          "cat": "Builtin Runtime",
+          "sec": 354.6,
+          "pct": 8.1,
+          "mods": 70,
+          "cases": 1274
+        },
+        {
+          "cat": "Server / HTTP / Obs",
+          "sec": 332.4,
+          "pct": 7.6,
+          "mods": 40,
+          "cases": 655
+        },
+        {
           "cat": "Host Plugins & Adapters",
-          "sec": 332.5,
-          "pct": 3.0,
+          "sec": 196.7,
+          "pct": 4.5,
           "mods": 37,
           "cases": 1444
         },
         {
+          "cat": "Builtin Other",
+          "sec": 181.0,
+          "pct": 4.1,
+          "mods": 23,
+          "cases": 501
+        },
+        {
+          "cat": "Offline Eval / Bub",
+          "sec": 79.1,
+          "pct": 1.8,
+          "mods": 21,
+          "cases": 404
+        },
+        {
           "cat": "Builtin Artifacts",
-          "sec": 179.3,
+          "sec": 71.7,
           "pct": 1.6,
           "mods": 48,
           "cases": 771
         },
         {
-          "cat": "Offline Eval / Bub",
-          "sec": 124.6,
-          "pct": 1.1,
-          "mods": 1,
-          "cases": 12
-        },
-        {
           "cat": "Builtin Inference",
-          "sec": 79.6,
-          "pct": 0.7,
+          "sec": 56.5,
+          "pct": 1.3,
           "mods": 16,
           "cases": 538
         },
         {
           "cat": "Knowledge Base",
-          "sec": 3.5,
+          "sec": 1.8,
           "pct": 0.0,
-          "mods": 9,
-          "cases": 186
+          "mods": 10,
+          "cases": 187
         }
       ],
       "top_modules": [
         {
-          "mod": "builtin.persistence.test_historical_server_migrations",
-          "sec": 605.01,
-          "pct": 5.38,
-          "cases": 73,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 8.29,
-          "cat": "Persistence & Migrations"
-        },
-        {
           "mod": "test_automatic_prompt_privacy",
-          "sec": 551.06,
-          "pct": 4.9,
+          "sec": 400.7,
+          "pct": 9.12,
           "cases": 690,
           "skipped": 0,
           "failed": 0,
-          "avg_sec": 0.8,
+          "avg_sec": 0.58,
           "cat": "Prompt Privacy Matrix"
         },
         {
+          "mod": "builtin.persistence.test_historical_server_migrations",
+          "sec": 244.16,
+          "pct": 5.56,
+          "cases": 65,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 3.76,
+          "cat": "Persistence & Migrations"
+        },
+        {
           "mod": "test_dashboard",
-          "sec": 506.6,
-          "pct": 4.5,
+          "sec": 137.9,
+          "pct": 3.14,
           "cases": 57,
           "skipped": 0,
           "failed": 0,
-          "avg_sec": 8.89,
+          "avg_sec": 2.42,
+          "cat": "Dashboard (in unit)"
+        },
+        {
+          "mod": "test_dashboard_profile_handoff",
+          "sec": 106.02,
+          "pct": 2.41,
+          "cases": 43,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 2.47,
           "cat": "Dashboard (in unit)"
         },
         {
           "mod": "test_dashboard_artifact_processing",
-          "sec": 326.63,
-          "pct": 2.9,
+          "sec": 86.32,
+          "pct": 1.97,
           "cases": 48,
           "skipped": 0,
           "failed": 0,
-          "avg_sec": 6.8,
+          "avg_sec": 1.8,
           "cat": "Dashboard (in unit)"
-        },
-        {
-          "mod": "builtin.test_native_code",
-          "sec": 301.68,
-          "pct": 2.68,
-          "cases": 63,
-          "skipped": 3,
-          "failed": 0,
-          "avg_sec": 4.79,
-          "cat": "Builtin Other"
-        },
-        {
-          "mod": "test_dashboard_profile_handoff",
-          "sec": 275.41,
-          "pct": 2.45,
-          "cases": 43,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 6.4,
-          "cat": "Dashboard (in unit)"
-        },
-        {
-          "mod": "test_managed_maintenance_evidence",
-          "sec": 245.5,
-          "pct": 2.18,
-          "cases": 29,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 8.47,
-          "cat": "CLI / Installer / Ops"
-        },
-        {
-          "mod": "test_server",
-          "sec": 214.0,
-          "pct": 1.9,
-          "cases": 86,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 2.49,
-          "cat": "Server / HTTP / Obs"
         },
         {
           "mod": "test_dashboard_profile_prompts",
-          "sec": 190.8,
-          "pct": 1.7,
+          "sec": 77.45,
+          "pct": 1.76,
           "cases": 34,
           "skipped": 3,
           "failed": 0,
-          "avg_sec": 5.61,
+          "avg_sec": 2.28,
           "cat": "Dashboard (in unit)"
-        },
-        {
-          "mod": "builtin.persistence.test_release140_server_migrations",
-          "sec": 169.65,
-          "pct": 1.51,
-          "cases": 19,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 8.93,
-          "cat": "Persistence & Migrations"
-        },
-        {
-          "mod": "test_managed_startup_admission",
-          "sec": 152.76,
-          "pct": 1.36,
-          "cases": 22,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 6.94,
-          "cat": "CLI / Installer / Ops"
         },
         {
           "mod": "native.test_install_sources",
-          "sec": 151.87,
-          "pct": 1.35,
+          "sec": 75.36,
+          "pct": 1.72,
           "cases": 39,
           "skipped": 0,
           "failed": 0,
-          "avg_sec": 3.89,
+          "avg_sec": 1.93,
           "cat": "CI / Release / Tooling"
-        },
-        {
-          "mod": "builtin.artifacts.atomic_memory.test_prefixed_extraction",
-          "sec": 151.63,
-          "pct": 1.35,
-          "cases": 36,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 4.21,
-          "cat": "Builtin Artifacts"
         },
         {
           "mod": "test_bundle_dependencies",
-          "sec": 138.54,
-          "pct": 1.23,
+          "sec": 69.41,
+          "pct": 1.58,
           "cases": 9,
           "skipped": 0,
           "failed": 0,
-          "avg_sec": 15.39,
+          "avg_sec": 7.71,
           "cat": "CI / Release / Tooling"
+        },
+        {
+          "mod": "test_managed_maintenance_evidence",
+          "sec": 61.64,
+          "pct": 1.4,
+          "cases": 29,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 2.13,
+          "cat": "CLI / Installer / Ops"
         },
         {
           "mod": "builtin.runtime.test_artifact_processing",
-          "sec": 133.39,
-          "pct": 1.19,
-          "cases": 41,
+          "sec": 61.63,
+          "pct": 1.4,
+          "cases": 38,
           "skipped": 0,
           "failed": 0,
-          "avg_sec": 3.25,
+          "avg_sec": 1.62,
           "cat": "Builtin Runtime"
         },
         {
-          "mod": "builtin.portability.test_bundle",
-          "sec": 129.62,
-          "pct": 1.15,
-          "cases": 58,
+          "mod": "test_server",
+          "sec": 61.29,
+          "pct": 1.4,
+          "cases": 86,
           "skipped": 0,
           "failed": 0,
-          "avg_sec": 2.23,
-          "cat": "Builtin Other"
-        },
-        {
-          "mod": "test_ops_database_admission",
-          "sec": 125.33,
-          "pct": 1.11,
-          "cases": 15,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 8.36,
-          "cat": "CLI / Installer / Ops"
-        },
-        {
-          "mod": "test_bub_compose_startup",
-          "sec": 124.62,
-          "pct": 1.11,
-          "cases": 12,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 10.39,
-          "cat": "Offline Eval / Bub"
-        },
-        {
-          "mod": "test_dashboard_context_capture",
-          "sec": 122.03,
-          "pct": 1.08,
-          "cases": 15,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 8.14,
-          "cat": "Dashboard (in unit)"
-        },
-        {
-          "mod": "builtin.persistence.test_full_server_migrations",
-          "sec": 121.14,
-          "pct": 1.08,
-          "cases": 19,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 6.38,
-          "cat": "Persistence & Migrations"
-        },
-        {
-          "mod": "test_server_logging",
-          "sec": 121.12,
-          "pct": 1.08,
-          "cases": 52,
-          "skipped": 1,
-          "failed": 0,
-          "avg_sec": 2.33,
+          "avg_sec": 0.71,
           "cat": "Server / HTTP / Obs"
-        },
-        {
-          "mod": "test_api_contract",
-          "sec": 120.04,
-          "pct": 1.07,
-          "cases": 62,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 1.94,
-          "cat": "CLI / Installer / Ops"
-        },
-        {
-          "mod": "test_service_maintenance",
-          "sec": 116.89,
-          "pct": 1.04,
-          "cases": 49,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 2.39,
-          "cat": "CLI / Installer / Ops"
-        },
-        {
-          "mod": "builtin.test_processing_status",
-          "sec": 115.7,
-          "pct": 1.03,
-          "cases": 49,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 2.36,
-          "cat": "Builtin Other"
-        },
-        {
-          "mod": "test_dashboard_generation",
-          "sec": 115.66,
-          "pct": 1.03,
-          "cases": 20,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 5.78,
-          "cat": "Dashboard (in unit)"
-        },
-        {
-          "mod": "test_managed_atomic_projection",
-          "sec": 113.82,
-          "pct": 1.01,
-          "cases": 9,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 12.65,
-          "cat": "Other Unit"
-        },
-        {
-          "mod": "test_service_flow_observability",
-          "sec": 113.76,
-          "pct": 1.01,
-          "cases": 15,
-          "skipped": 0,
-          "failed": 3,
-          "avg_sec": 7.58,
-          "cat": "CLI / Installer / Ops"
-        },
-        {
-          "mod": "test_registered_source_maintenance_cli",
-          "sec": 111.09,
-          "pct": 0.99,
-          "cases": 7,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 15.87,
-          "cat": "CLI / Installer / Ops"
-        },
-        {
-          "mod": "test_dashboard_context_diagnostics",
-          "sec": 108.21,
-          "pct": 0.96,
-          "cases": 12,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 9.02,
-          "cat": "Dashboard (in unit)"
-        },
-        {
-          "mod": "test_cli_minimax",
-          "sec": 100.0,
-          "pct": 0.89,
-          "cases": 100,
-          "skipped": 1,
-          "failed": 0,
-          "avg_sec": 1.0,
-          "cat": "CLI / Installer / Ops"
-        },
-        {
-          "mod": "builtin.persistence.test_portable_storage_migration",
-          "sec": 98.15,
-          "pct": 0.87,
-          "cases": 8,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 12.27,
-          "cat": "Persistence & Migrations"
-        },
-        {
-          "mod": "test_hook_characterization",
-          "sec": 89.82,
-          "pct": 0.8,
-          "cases": 113,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 0.79,
-          "cat": "Other Unit"
-        },
-        {
-          "mod": "test_dashboard_processing_status",
-          "sec": 89.52,
-          "pct": 0.8,
-          "cases": 10,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 8.95,
-          "cat": "Dashboard (in unit)"
-        },
-        {
-          "mod": "test_dashboard_processing",
-          "sec": 87.14,
-          "pct": 0.77,
-          "cases": 13,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 6.7,
-          "cat": "Dashboard (in unit)"
-        },
-        {
-          "mod": "test_scope_api",
-          "sec": 86.14,
-          "pct": 0.77,
-          "cases": 12,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 7.18,
-          "cat": "Other Unit"
         },
         {
           "mod": "test_ci_pipeline",
-          "sec": 86.01,
-          "pct": 0.76,
+          "sec": 58.56,
+          "pct": 1.33,
           "cases": 79,
           "skipped": 0,
           "failed": 0,
-          "avg_sec": 1.09,
+          "avg_sec": 0.74,
           "cat": "CI / Release / Tooling"
         },
         {
-          "mod": "test_tag_limits",
-          "sec": 82.61,
-          "pct": 0.73,
-          "cases": 15,
+          "mod": "builtin.persistence.test_release140_server_migrations",
+          "sec": 56.61,
+          "pct": 1.29,
+          "cases": 19,
           "skipped": 0,
           "failed": 0,
-          "avg_sec": 5.51,
-          "cat": "Other Unit"
+          "avg_sec": 2.98,
+          "cat": "Persistence & Migrations"
         },
         {
-          "mod": "test_extraction_capabilities",
-          "sec": 79.05,
-          "pct": 0.7,
-          "cases": 10,
+          "mod": "builtin.artifacts.atomic_memory.test_prefixed_extraction",
+          "sec": 55.53,
+          "pct": 1.26,
+          "cases": 36,
           "skipped": 0,
           "failed": 0,
-          "avg_sec": 7.9,
-          "cat": "Other Unit"
+          "avg_sec": 1.54,
+          "cat": "Builtin Artifacts"
         },
         {
-          "mod": "test_dashboard_scope_selection",
-          "sec": 76.15,
-          "pct": 0.68,
-          "cases": 8,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 9.52,
-          "cat": "Dashboard (in unit)"
-        },
-        {
-          "mod": "test_source_content_limit",
-          "sec": 74.92,
-          "pct": 0.67,
-          "cases": 10,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 7.49,
-          "cat": "Other Unit"
-        },
-        {
-          "mod": "test_http_response_metrics",
-          "sec": 73.73,
-          "pct": 0.66,
-          "cases": 14,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 5.27,
-          "cat": "Server / HTTP / Obs"
-        },
-        {
-          "mod": "builtin.runtime.test_worker_prompt_usage",
-          "sec": 70.28,
-          "pct": 0.62,
+          "mod": "test_bub_compose_startup",
+          "sec": 55.2,
+          "pct": 1.26,
           "cases": 12,
           "skipped": 0,
           "failed": 0,
-          "avg_sec": 5.86,
-          "cat": "Builtin Runtime"
+          "avg_sec": 4.6,
+          "cat": "Offline Eval / Bub"
         },
         {
-          "mod": "builtin.test_native_code_multilanguage",
-          "sec": 67.97,
-          "pct": 0.6,
-          "cases": 22,
-          "skipped": 0,
+          "mod": "builtin.test_native_code",
+          "sec": 54.25,
+          "pct": 1.24,
+          "cases": 63,
+          "skipped": 3,
           "failed": 0,
-          "avg_sec": 3.09,
+          "avg_sec": 0.86,
           "cat": "Builtin Other"
         },
         {
-          "mod": "builtin.test_native_code_ecmascript_writes",
-          "sec": 64.31,
-          "pct": 0.57,
-          "cases": 8,
+          "mod": "builtin.portability.test_bundle",
+          "sec": 54.09,
+          "pct": 1.23,
+          "cases": 58,
           "skipped": 0,
           "failed": 0,
-          "avg_sec": 8.04,
+          "avg_sec": 0.93,
           "cat": "Builtin Other"
         },
         {
-          "mod": "test_observability_health",
-          "sec": 61.69,
-          "pct": 0.55,
-          "cases": 15,
-          "skipped": 0,
+          "mod": "test_server_logging",
+          "sec": 50.77,
+          "pct": 1.16,
+          "cases": 52,
+          "skipped": 1,
           "failed": 0,
-          "avg_sec": 4.11,
+          "avg_sec": 0.98,
           "cat": "Server / HTTP / Obs"
         },
         {
-          "mod": "test_capture_content_sources",
-          "sec": 61.49,
-          "pct": 0.55,
-          "cases": 9,
+          "mod": "test_service_maintenance",
+          "sec": 49.98,
+          "pct": 1.14,
+          "cases": 49,
           "skipped": 0,
           "failed": 0,
-          "avg_sec": 6.83,
-          "cat": "Other Unit"
+          "avg_sec": 1.02,
+          "cat": "CLI / Installer / Ops"
         },
         {
-          "mod": "test_migration_revision_names",
-          "sec": 59.39,
-          "pct": 0.53,
-          "cases": 17,
+          "mod": "test_api_contract",
+          "sec": 48.26,
+          "pct": 1.1,
+          "cases": 62,
           "skipped": 0,
           "failed": 0,
-          "avg_sec": 3.49,
+          "avg_sec": 0.78,
+          "cat": "CLI / Installer / Ops"
+        },
+        {
+          "mod": "test_dashboard_generation",
+          "sec": 47.61,
+          "pct": 1.08,
+          "cases": 20,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 2.38,
+          "cat": "Dashboard (in unit)"
+        },
+        {
+          "mod": "builtin.runtime.test_processing_scheduler",
+          "sec": 47.38,
+          "pct": 1.08,
+          "cases": 35,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 1.35,
+          "cat": "Builtin Runtime"
+        },
+        {
+          "mod": "test_ops_database_admission",
+          "sec": 47.18,
+          "pct": 1.07,
+          "cases": 15,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 3.15,
+          "cat": "CLI / Installer / Ops"
+        },
+        {
+          "mod": "builtin.persistence.test_full_server_migrations",
+          "sec": 41.93,
+          "pct": 0.95,
+          "cases": 19,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 2.21,
           "cat": "Persistence & Migrations"
         },
         {
-          "mod": "test_processing_migration_cli",
-          "sec": 59.15,
-          "pct": 0.53,
-          "cases": 34,
+          "mod": "test_registered_source_maintenance_cli",
+          "sec": 41.16,
+          "pct": 0.94,
+          "cases": 7,
           "skipped": 0,
           "failed": 0,
-          "avg_sec": 1.74,
-          "cat": "Persistence & Migrations"
+          "avg_sec": 5.88,
+          "cat": "CLI / Installer / Ops"
         },
         {
-          "mod": "test_ci_cache",
-          "sec": 58.66,
-          "pct": 0.52,
-          "cases": 82,
-          "skipped": 2,
-          "failed": 0,
-          "avg_sec": 0.72,
-          "cat": "CI / Release / Tooling"
-        },
-        {
-          "mod": "test_dream_review_transport",
-          "sec": 58.03,
-          "pct": 0.52,
+          "mod": "test_managed_startup_admission",
+          "sec": 38.23,
+          "pct": 0.87,
           "cases": 22,
           "skipped": 0,
           "failed": 0,
-          "avg_sec": 2.64,
+          "avg_sec": 1.74,
+          "cat": "CLI / Installer / Ops"
+        },
+        {
+          "mod": "test_service_flow_observability",
+          "sec": 37.9,
+          "pct": 0.86,
+          "cases": 15,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 2.53,
+          "cat": "CLI / Installer / Ops"
+        },
+        {
+          "mod": "test_dashboard_context_capture",
+          "sec": 37.09,
+          "pct": 0.84,
+          "cases": 15,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 2.47,
+          "cat": "Dashboard (in unit)"
+        },
+        {
+          "mod": "builtin.runtime.test_worker_prompt_usage",
+          "sec": 36.69,
+          "pct": 0.84,
+          "cases": 12,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 3.06,
+          "cat": "Builtin Runtime"
+        },
+        {
+          "mod": "test_atomic_memory_migration_shards",
+          "sec": 36.66,
+          "pct": 0.83,
+          "cases": 25,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 1.47,
+          "cat": "Persistence & Migrations"
+        },
+        {
+          "mod": "test_managed_atomic_projection",
+          "sec": 34.38,
+          "pct": 0.78,
+          "cases": 9,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 3.82,
           "cat": "Other Unit"
+        },
+        {
+          "mod": "test_desktop_macos_bundle",
+          "sec": 32.93,
+          "pct": 0.75,
+          "cases": 12,
+          "skipped": 6,
+          "failed": 0,
+          "avg_sec": 2.74,
+          "cat": "CI / Release / Tooling"
+        },
+        {
+          "mod": "test_ci_package_cache",
+          "sec": 31.09,
+          "pct": 0.71,
+          "cases": 36,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 0.86,
+          "cat": "CI / Release / Tooling"
+        },
+        {
+          "mod": "builtin.runtime.test_topic_memory_processing",
+          "sec": 30.39,
+          "pct": 0.69,
+          "cases": 64,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 0.47,
+          "cat": "Builtin Runtime"
+        },
+        {
+          "mod": "test_hook_characterization",
+          "sec": 29.34,
+          "pct": 0.67,
+          "cases": 113,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 0.26,
+          "cat": "Other Unit"
+        },
+        {
+          "mod": "test_dashboard_context_diagnostics",
+          "sec": 28.56,
+          "pct": 0.65,
+          "cases": 12,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 2.38,
+          "cat": "Dashboard (in unit)"
+        },
+        {
+          "mod": "builtin.test_processing_status",
+          "sec": 28.51,
+          "pct": 0.65,
+          "cases": 47,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 0.61,
+          "cat": "Builtin Other"
+        },
+        {
+          "mod": "codex_plugin.test_recall",
+          "sec": 26.62,
+          "pct": 0.61,
+          "cases": 84,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 0.32,
+          "cat": "Host Plugins & Adapters"
+        },
+        {
+          "mod": "test_cli_minimax",
+          "sec": 26.49,
+          "pct": 0.6,
+          "cases": 100,
+          "skipped": 1,
+          "failed": 0,
+          "avg_sec": 0.26,
+          "cat": "CLI / Installer / Ops"
+        },
+        {
+          "mod": "test_recall_query_bound",
+          "sec": 26.32,
+          "pct": 0.6,
+          "cases": 56,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 0.47,
+          "cat": "Other Unit"
+        },
+        {
+          "mod": "builtin.persistence.test_portable_storage_migration",
+          "sec": 25.97,
+          "pct": 0.59,
+          "cases": 8,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 3.25,
+          "cat": "Persistence & Migrations"
+        },
+        {
+          "mod": "builtin.persistence.test_server_vector_migrations",
+          "sec": 25.62,
+          "pct": 0.58,
+          "cases": 8,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 3.2,
+          "cat": "Persistence & Migrations"
+        },
+        {
+          "mod": "test_managed_processing_maintenance",
+          "sec": 24.94,
+          "pct": 0.57,
+          "cases": 11,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 2.27,
+          "cat": "Other Unit"
+        },
+        {
+          "mod": "test_access_http",
+          "sec": 24.94,
+          "pct": 0.57,
+          "cases": 26,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 0.96,
+          "cat": "Server / HTTP / Obs"
+        },
+        {
+          "mod": "builtin.inference.test_privacy",
+          "sec": 24.49,
+          "pct": 0.56,
+          "cases": 97,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 0.25,
+          "cat": "Builtin Inference"
+        },
+        {
+          "mod": "test_tag_limits",
+          "sec": 23.8,
+          "pct": 0.54,
+          "cases": 15,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 1.59,
+          "cat": "Other Unit"
+        },
+        {
+          "mod": "test_scope_api",
+          "sec": 23.76,
+          "pct": 0.54,
+          "cases": 12,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 1.98,
+          "cat": "Other Unit"
+        },
+        {
+          "mod": "test_dashboard_processing",
+          "sec": 23.75,
+          "pct": 0.54,
+          "cases": 13,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 1.83,
+          "cat": "Dashboard (in unit)"
+        },
+        {
+          "mod": "test_oceanbase_ci",
+          "sec": 23.4,
+          "pct": 0.53,
+          "cases": 42,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 0.56,
+          "cat": "Other Unit"
+        },
+        {
+          "mod": "builtin.persistence.test_owner_recovery_migration",
+          "sec": 23.02,
+          "pct": 0.52,
+          "cases": 12,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 1.92,
+          "cat": "Persistence & Migrations"
         }
       ],
       "slowest_cases": [
         {
-          "mod": "builtin.test_native_code",
-          "name": "test_large_changes_response_obeys_elapsed_and_byte_budgets",
-          "sec": 53.97
-        },
-        {
-          "mod": "builtin.persistence.test_historical_server_migrations",
-          "name": "test_future_feature_revisions_extend_the_same_upgrade_path[True-False]",
-          "sec": 33.47
-        },
-        {
-          "mod": "test_registered_source_maintenance_cli",
-          "name": "test_release140_compatibility_commands_preserve_source_and_share_full_upgrade[True-False]",
-          "sec": 31.07
-        },
-        {
           "mod": "test_service_maintenance",
           "name": "test_start_rejects_an_external_listener_after_the_managed_launcher_exits",
-          "sec": 30.07
+          "sec": 30.04
         },
         {
-          "mod": "test_desktop_product",
-          "name": "test_product_config_stays_bounded_for_a_complete_helper_inventory",
-          "sec": 29.0
+          "mod": "native.test_install_sources",
+          "name": "test_bootstrap_recovers_after_transient_download_failure[tls-timeout]",
+          "sec": 16.86
         },
         {
           "mod": "builtin.portability.test_bundle",
           "name": "test_restore_keeps_large_bundle_payloads_out_of_process_memory",
-          "sec": 28.93
+          "sec": 16.58
         },
         {
-          "mod": "test_dashboard",
-          "name": "test_memory_pagination_and_deep_link_select_the_corresponding_text",
-          "sec": 27.02
+          "mod": "test_desktop_macos_bundle",
+          "name": "test_macos_packaging_recovery[persistent]",
+          "sec": 16.04
         },
         {
-          "mod": "builtin.test_processing_status",
-          "name": "test_other_operation_history_does_not_increase_scope_status_read_cost[19-5000]",
-          "sec": 26.23
+          "mod": "test_ci_pipeline",
+          "name": "test_macos_build_retries_only_busy_disk_images[failures4-17-3]",
+          "sec": 15.7
+        },
+        {
+          "mod": "test_atomic_memory_migration_shards",
+          "name": "test_test_timeout_includes_cleanup_but_not_collection[15-True]",
+          "sec": 14.47
+        },
+        {
+          "mod": "test_ci_pipeline",
+          "name": "test_migration_runner_requires_cleanup_within_selected_process_deadline[25-True]",
+          "sec": 12.49
+        },
+        {
+          "mod": "builtin.runtime.test_processing_scheduler",
+          "name": "test_retry_residency_budget_serves_healthy_suffix_after_large_failure_population",
+          "sec": 11.84
         },
         {
           "mod": "test_registered_source_maintenance_cli",
-          "name": "test_release140_compatibility_commands_preserve_source_and_share_full_upgrade[False-False]",
-          "sec": 25.47
+          "name": "test_release140_compatibility_commands_preserve_source_and_share_full_upgrade[True-False]",
+          "sec": 11.51
         },
         {
-          "mod": "builtin.persistence.test_historical_server_migrations",
-          "name": "test_released_and_evolved_databases_upgrade_without_manual_repairs[evolved-atomic]",
-          "sec": 25.08
+          "mod": "test_atomic_memory_migration_shards",
+          "name": "test_test_timeout_includes_cleanup_but_not_collection[5-False]",
+          "sec": 11.25
         },
         {
-          "mod": "test_registered_source_maintenance_cli",
-          "name": "test_release140_compatibility_commands_preserve_source_and_share_full_upgrade[False-True]",
-          "sec": 24.88
-        },
-        {
-          "mod": "test_server",
-          "name": "test_rejected_domain_requests_do_not_retain_closed_applications",
-          "sec": 24.53
+          "mod": "test_bundle_dependencies",
+          "name": "test_locked_source_build_installs_offline_with_derived_wheel_hash[bundle1]",
+          "sec": 10.87
         },
         {
           "mod": "test_bundle_dependencies",
           "name": "test_locked_source_build_installs_offline_with_derived_wheel_hash[bundle2]",
-          "sec": 24.43
-        },
-        {
-          "mod": "builtin.persistence.test_historical_server_migrations",
-          "name": "test_generated_extension_constraints_preserve_source_writes[False-VIRTUAL-True]",
-          "sec": 24.4
-        },
-        {
-          "mod": "builtin.persistence.test_historical_server_migrations",
-          "name": "test_generated_extension_columns_survive_historical_and_revision_rebuilds[STORED]",
-          "sec": 24.38
-        },
-        {
-          "mod": "builtin.persistence.test_historical_server_migrations",
-          "name": "test_generated_extension_constraints_preserve_source_writes[False-VIRTUAL-False]",
-          "sec": 23.97
-        },
-        {
-          "mod": "builtin.persistence.test_release140_server_migrations",
-          "name": "test_release140_bridge_preserves_ordinary_and_generated_extensions",
-          "sec": 23.85
-        },
-        {
-          "mod": "builtin.persistence.test_full_server_migrations",
-          "name": "test_extension_column_collation_survives_rebuild[TEXT COLLATE NOCASE GENERATED ALWAYS AS ('MiXeD') VIRTUAL-1]",
-          "sec": 23.72
-        },
-        {
-          "mod": "test_managed_atomic_projection",
-          "name": "test_managed_repair_uses_shared_plan_backup_and_lock_without_changing_authority[helper_identity]",
-          "sec": 23.44
-        },
-        {
-          "mod": "builtin.test_native_code_ecmascript_writes",
-          "name": "test_destructured_assignments_downgrade_outer_identifiers_and_members[js]",
-          "sec": 23.39
-        },
-        {
-          "mod": "test_database_migration_probe",
-          "name": "test_probe_plan_confirmation_and_noop",
-          "sec": 23.33
-        },
-        {
-          "mod": "test_registered_source_maintenance_cli",
-          "name": "test_release140_compatibility_commands_preserve_source_and_share_full_upgrade[True-True]",
-          "sec": 23.29
-        },
-        {
-          "mod": "builtin.persistence.test_historical_server_migrations",
-          "name": "test_primary_key_collation_is_validated_during_upgrade_and_admission[BINARY-True]",
-          "sec": 22.84
-        },
-        {
-          "mod": "test_dashboard_source_lineage",
-          "name": "test_source_result_tags_and_pagination_reach_every_type",
-          "sec": 22.68
-        },
-        {
-          "mod": "test_bub_compose_startup",
-          "name": "test_oceanbase_compose_does_not_start_server_after_migration_failure[verify]",
-          "sec": 21.83
-        },
-        {
-          "mod": "builtin.persistence.test_portable_storage_migration",
-          "name": "test_release_upgrade_preserves_data_and_adds_collection_runners[False-True]",
-          "sec": 21.7
-        },
-        {
-          "mod": "builtin.persistence.test_historical_server_migrations",
-          "name": "test_future_feature_revisions_extend_the_same_upgrade_path[True-True]",
-          "sec": 21.7
-        },
-        {
-          "mod": "builtin.test_native_code_ecmascript_writes",
-          "name": "test_destructured_assignments_downgrade_outer_identifiers_and_members[ts]",
-          "sec": 21.65
-        },
-        {
-          "mod": "test_bundle_dependencies",
-          "name": "test_modified_built_wheel_is_rejected_by_offline_installer",
-          "sec": 21.04
+          "sec": 10.7
         },
         {
           "mod": "test_bundle_dependencies",
           "name": "test_locked_source_build_installs_offline_with_derived_wheel_hash[bundle0]",
-          "sec": 21.03
+          "sec": 10.57
+        },
+        {
+          "mod": "test_bub_compose_startup",
+          "name": "test_oceanbase_compose_does_not_start_server_after_migration_failure[verify]",
+          "sec": 10.26
+        },
+        {
+          "mod": "test_ci_pipeline",
+          "name": "test_migration_runner_requires_cleanup_within_selected_process_deadline[10-False]",
+          "sec": 10.26
+        },
+        {
+          "mod": "test_database_migration_probe",
+          "name": "test_probe_plan_confirmation_and_noop",
+          "sec": 10.08
+        },
+        {
+          "mod": "test_registered_source_maintenance_cli",
+          "name": "test_release140_compatibility_commands_preserve_source_and_share_full_upgrade[False-False]",
+          "sec": 9.86
+        },
+        {
+          "mod": "builtin.inference.test_grok_subscription",
+          "name": "test_grok_processes_share_refresh_and_restart_uses_persisted_rotation",
+          "sec": 9.78
+        },
+        {
+          "mod": "test_registered_source_maintenance_cli",
+          "name": "test_release140_compatibility_commands_preserve_source_and_share_full_upgrade[True-True]",
+          "sec": 9.68
+        },
+        {
+          "mod": "test_bundle_dependencies",
+          "name": "test_modified_built_wheel_is_rejected_by_offline_installer",
+          "sec": 9.49
+        },
+        {
+          "mod": "builtin.runtime.test_processing_scheduler",
+          "name": "test_terminal_cache_overflow_does_not_launch_blocked_workers_or_starve_healthy_tail[automatic]",
+          "sec": 9.47
+        },
+        {
+          "mod": "builtin.persistence.test_historical_server_migrations",
+          "name": "test_future_feature_revisions_extend_the_same_upgrade_path[True-False]",
+          "sec": 9.02
+        },
+        {
+          "mod": "integrations.test_hermes_provider",
+          "name": "test_http_late_capture_keeps_scope_and_shutdown_does_not_claim_success",
+          "sec": 8.98
+        },
+        {
+          "mod": "test_bundle_dependencies",
+          "name": "test_compatible_locked_wheel_is_preferred_over_source",
+          "sec": 8.89
+        },
+        {
+          "mod": "builtin.runtime.test_processing_scheduler",
+          "name": "test_terminal_cache_overflow_does_not_launch_blocked_workers_or_starve_healthy_tail[requested]",
+          "sec": 8.8
+        },
+        {
+          "mod": "builtin.runtime.test_worker_prompt_usage",
+          "name": "test_spawned_worker_restores_custom_prompt_and_counts_actual_requests_once[memory-atomic_memory.extract]",
+          "sec": 8.53
+        },
+        {
+          "mod": "builtin.runtime.test_worker_prompt_usage",
+          "name": "test_spawned_worker_restores_custom_prompt_and_counts_actual_requests_once[memory-atomic_memory.reconcile]",
+          "sec": 8.47
+        },
+        {
+          "mod": "builtin.persistence.test_historical_server_migrations",
+          "name": "test_future_feature_revisions_extend_the_same_upgrade_path[True-True]",
+          "sec": 8.46
+        },
+        {
+          "mod": "builtin.runtime.test_topic_memory_recovery",
+          "name": "test_timeout_diagnostics_survive_database_reopen[worker_timeout]",
+          "sec": 8.37
+        },
+        {
+          "mod": "test_bub_compose_startup",
+          "name": "test_oceanbase_compose_initializes_configured_profile_before_server[True-True]",
+          "sec": 8.24
         }
       ]
     },
     "e2e": {
-      "total_cases": 2484,
-      "skipped_cases": 688,
+      "total_cases": 2486,
+      "skipped_cases": 687,
       "failed_cases": 0,
       "total_modules": 212,
-      "modules_under_5s": 61,
-      "modules_under_5s_pct": 28.8,
-      "total_cpu_sec": 11635.3,
+      "modules_under_5s": 65,
+      "modules_under_5s_pct": 30.7,
+      "total_cpu_sec": 9774.2,
       "pareto": [
         {
           "n": 1,
-          "cum_sec": 700.0,
-          "pct": 6.0
+          "cum_sec": 460.5,
+          "pct": 4.7
         },
         {
           "n": 5,
-          "cum_sec": 2512.1,
-          "pct": 21.6
+          "cum_sec": 2121.1,
+          "pct": 21.7
         },
         {
           "n": 10,
-          "cum_sec": 4089.0,
-          "pct": 35.1
+          "cum_sec": 3537.8,
+          "pct": 36.2
         },
         {
           "n": 20,
-          "cum_sec": 6122.4,
-          "pct": 52.6
+          "cum_sec": 5235.0,
+          "pct": 53.6
         },
         {
           "n": 30,
-          "cum_sec": 7509.6,
-          "pct": 64.5
+          "cum_sec": 6410.6,
+          "pct": 65.6
         },
         {
           "n": 50,
-          "cum_sec": 9297.0,
-          "pct": 79.9
+          "cum_sec": 7747.4,
+          "pct": 79.3
         },
         {
           "n": 75,
-          "cum_sec": 10449.4,
-          "pct": 89.8
+          "cum_sec": 8728.2,
+          "pct": 89.3
         },
         {
           "n": 100,
-          "cum_sec": 11073.3,
-          "pct": 95.2
+          "cum_sec": 9273.5,
+          "pct": 94.9
         },
         {
           "n": 150,
-          "cum_sec": 11560.1,
-          "pct": 99.4
+          "cum_sec": 9706.6,
+          "pct": 99.3
         },
         {
           "n": 200,
-          "cum_sec": 11635.3,
+          "cum_sec": 9774.2,
           "pct": 100.0
         },
         {
           "n": 212,
-          "cum_sec": 11635.3,
+          "cum_sec": 9774.2,
           "pct": 100.0
         }
       ],
       "categories": [
         {
           "cat": "Other E2E",
-          "sec": 3573.5,
-          "pct": 30.7,
+          "sec": 3091.0,
+          "pct": 31.6,
           "mods": 143,
           "cases": 1296
         },
         {
           "cat": "Access Control & Authz",
-          "sec": 1989.1,
-          "pct": 17.1,
+          "sec": 1752.6,
+          "pct": 17.9,
           "mods": 9,
           "cases": 295
         },
         {
           "cat": "Topic & Memory Lifecycle",
-          "sec": 1519.0,
-          "pct": 13.1,
+          "sec": 1222.7,
+          "pct": 12.5,
           "mods": 13,
           "cases": 357
         },
         {
           "cat": "Plugins & Reload",
-          "sec": 1137.4,
-          "pct": 9.8,
+          "sec": 849.8,
+          "pct": 8.7,
           "mods": 11,
           "cases": 27
         },
         {
           "cat": "Gateway & UDS",
-          "sec": 938.1,
-          "pct": 8.1,
+          "sec": 766.5,
+          "pct": 7.8,
           "mods": 9,
           "cases": 91
         },
         {
-          "cat": "Logging & Observability",
-          "sec": 926.8,
-          "pct": 8.0,
-          "mods": 5,
-          "cases": 73
-        },
-        {
           "cat": "Archive & Managed Ops",
-          "sec": 745.6,
-          "pct": 6.4,
+          "sec": 750.4,
+          "pct": 7.7,
           "mods": 3,
           "cases": 215
         },
         {
+          "cat": "Logging & Observability",
+          "sec": 641.4,
+          "pct": 6.6,
+          "mods": 5,
+          "cases": 73
+        },
+        {
           "cat": "Dashboard E2E",
-          "sec": 315.3,
-          "pct": 2.7,
+          "sec": 308.6,
+          "pct": 3.2,
           "mods": 3,
-          "cases": 53
+          "cases": 55
         },
         {
           "cat": "Host Service Chains",
-          "sec": 313.0,
-          "pct": 2.7,
+          "sec": 283.2,
+          "pct": 2.9,
           "mods": 14,
           "cases": 69
         },
         {
           "cat": "Serial E2E (shard 0)",
-          "sec": 177.5,
-          "pct": 1.5,
+          "sec": 108.1,
+          "pct": 1.1,
           "mods": 2,
           "cases": 8
         }
       ],
       "top_modules": [
         {
-          "mod": "e2e.test_worker_logging",
-          "sec": 699.96,
-          "pct": 6.02,
-          "cases": 46,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 15.22,
-          "cat": "Logging & Observability"
-        },
-        {
           "mod": "e2e.test_applicability_selection",
-          "sec": 475.57,
-          "pct": 4.09,
+          "sec": 460.53,
+          "pct": 4.71,
           "cases": 48,
           "skipped": 0,
           "failed": 0,
-          "avg_sec": 9.91,
+          "avg_sec": 9.59,
           "cat": "Topic & Memory Lifecycle"
         },
         {
-          "mod": "e2e.test_topic_search_authorization_snapshot",
-          "sec": 467.66,
-          "pct": 4.02,
-          "cases": 68,
-          "skipped": 36,
+          "mod": "e2e.test_worker_logging",
+          "sec": 457.91,
+          "pct": 4.68,
+          "cases": 46,
+          "skipped": 0,
           "failed": 0,
-          "avg_sec": 6.88,
-          "cat": "Access Control & Authz"
+          "avg_sec": 9.95,
+          "cat": "Logging & Observability"
+        },
+        {
+          "mod": "e2e.test_portable_archive",
+          "sec": 434.36,
+          "pct": 4.44,
+          "cases": 186,
+          "skipped": 65,
+          "failed": 0,
+          "avg_sec": 2.34,
+          "cat": "Archive & Managed Ops"
         },
         {
           "mod": "e2e.test_access_control_regressions",
-          "sec": 457.64,
-          "pct": 3.93,
+          "sec": 416.67,
+          "pct": 4.26,
           "cases": 65,
           "skipped": 0,
           "failed": 0,
-          "avg_sec": 7.04,
+          "avg_sec": 6.41,
+          "cat": "Access Control & Authz"
+        },
+        {
+          "mod": "e2e.test_context_check_authorization",
+          "sec": 351.67,
+          "pct": 3.6,
+          "cases": 50,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 7.03,
           "cat": "Access Control & Authz"
         },
         {
           "mod": "e2e.test_gateway_http1_lifecycle",
-          "sec": 411.24,
-          "pct": 3.53,
+          "sec": 337.2,
+          "pct": 3.45,
           "cases": 10,
           "skipped": 0,
           "failed": 0,
-          "avg_sec": 41.12,
+          "avg_sec": 33.72,
           "cat": "Gateway & UDS"
         },
         {
-          "mod": "e2e.test_topic_memory_generic_api",
-          "sec": 341.6,
-          "pct": 2.94,
-          "cases": 34,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 10.05,
-          "cat": "Topic & Memory Lifecycle"
-        },
-        {
-          "mod": "e2e.test_portable_archive",
-          "sec": 340.8,
-          "pct": 2.93,
-          "cases": 186,
-          "skipped": 65,
-          "failed": 0,
-          "avg_sec": 1.83,
-          "cat": "Archive & Managed Ops"
-        },
-        {
-          "mod": "e2e.test_context_check_authorization",
-          "sec": 328.92,
-          "pct": 2.83,
-          "cases": 50,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 6.58,
-          "cat": "Access Control & Authz"
-        },
-        {
           "mod": "e2e.test_access_ownership_migration",
-          "sec": 327.62,
-          "pct": 2.82,
+          "sec": 304.9,
+          "pct": 3.12,
           "cases": 45,
           "skipped": 0,
           "failed": 0,
-          "avg_sec": 7.28,
+          "avg_sec": 6.78,
+          "cat": "Access Control & Authz"
+        },
+        {
+          "mod": "e2e.test_topic_search_authorization_snapshot",
+          "sec": 302.45,
+          "pct": 3.09,
+          "cases": 68,
+          "skipped": 36,
+          "failed": 0,
+          "avg_sec": 4.45,
+          "cat": "Access Control & Authz"
+        },
+        {
+          "mod": "e2e.test_dashboard_source_consumption",
+          "sec": 255.5,
+          "pct": 2.61,
+          "cases": 43,
+          "skipped": 1,
+          "failed": 0,
+          "avg_sec": 5.94,
+          "cat": "Dashboard E2E"
+        },
+        {
+          "mod": "e2e.test_topic_memory_generic_api",
+          "sec": 216.59,
+          "pct": 2.22,
+          "cases": 34,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 6.37,
+          "cat": "Topic & Memory Lifecycle"
+        },
+        {
+          "mod": "e2e.test_access_control_http",
+          "sec": 207.05,
+          "pct": 2.12,
+          "cases": 18,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 11.5,
           "cat": "Access Control & Authz"
         },
         {
           "mod": "e2e.test_managed_database_admission",
-          "sec": 238.01,
-          "pct": 2.05,
+          "sec": 198.27,
+          "pct": 2.03,
           "cases": 15,
           "skipped": 0,
           "failed": 0,
-          "avg_sec": 15.87,
+          "avg_sec": 13.22,
           "cat": "Archive & Managed Ops"
         },
         {
-          "mod": "e2e.test_dashboard_source_consumption",
-          "sec": 235.58,
-          "pct": 2.02,
-          "cases": 41,
-          "skipped": 1,
+          "mod": "e2e.test_gateway_authentication",
+          "sec": 188.43,
+          "pct": 1.93,
+          "cases": 34,
+          "skipped": 0,
           "failed": 0,
-          "avg_sec": 5.75,
-          "cat": "Dashboard E2E"
+          "avg_sec": 5.54,
+          "cat": "Gateway & UDS"
         },
         {
           "mod": "e2e.test_artifact_dreaming",
-          "sec": 225.13,
-          "pct": 1.93,
+          "sec": 182.08,
+          "pct": 1.86,
           "cases": 178,
           "skipped": 89,
           "failed": 0,
-          "avg_sec": 1.26,
+          "avg_sec": 1.02,
+          "cat": "Topic & Memory Lifecycle"
+        },
+        {
+          "mod": "e2e.test_codex_service_chain",
+          "sec": 177.82,
+          "pct": 1.82,
+          "cases": 13,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 13.68,
+          "cat": "Host Service Chains"
+        },
+        {
+          "mod": "e2e.test_dashboard_topic_processing",
+          "sec": 156.58,
+          "pct": 1.6,
+          "cases": 22,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 7.12,
           "cat": "Topic & Memory Lifecycle"
         },
         {
           "mod": "e2e.test_source_plugins",
-          "sec": 210.95,
-          "pct": 1.81,
+          "sec": 155.43,
+          "pct": 1.59,
           "cases": 3,
           "skipped": 0,
           "failed": 0,
-          "avg_sec": 70.32,
+          "avg_sec": 51.81,
           "cat": "Plugins & Reload"
-        },
-        {
-          "mod": "e2e.test_plugin_reload",
-          "sec": 210.55,
-          "pct": 1.81,
-          "cases": 4,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 52.64,
-          "cat": "Plugins & Reload"
-        },
-        {
-          "mod": "e2e.test_gateway_authentication",
-          "sec": 205.74,
-          "pct": 1.77,
-          "cases": 34,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 6.05,
-          "cat": "Gateway & UDS"
-        },
-        {
-          "mod": "e2e.test_plugins",
-          "sec": 199.09,
-          "pct": 1.71,
-          "cases": 5,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 39.82,
-          "cat": "Plugins & Reload"
-        },
-        {
-          "mod": "e2e.test_codex_service_chain",
-          "sec": 195.26,
-          "pct": 1.68,
-          "cases": 13,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 15.02,
-          "cat": "Host Service Chains"
-        },
-        {
-          "mod": "e2e.test_server_uds",
-          "sec": 194.24,
-          "pct": 1.67,
-          "cases": 8,
-          "skipped": 1,
-          "failed": 0,
-          "avg_sec": 24.28,
-          "cat": "Gateway & UDS"
-        },
-        {
-          "mod": "e2e.test_access_control_http",
-          "sec": 190.03,
-          "pct": 1.63,
-          "cases": 18,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 10.56,
-          "cat": "Access Control & Authz"
-        },
-        {
-          "mod": "e2e.test_managed_worker_startup",
-          "sec": 166.79,
-          "pct": 1.43,
-          "cases": 14,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 11.91,
-          "cat": "Archive & Managed Ops"
-        },
-        {
-          "mod": "e2e.test_observability",
-          "sec": 162.34,
-          "pct": 1.4,
-          "cases": 18,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 9.02,
-          "cat": "Logging & Observability"
-        },
-        {
-          "mod": "e2e.test_plugin_archive",
-          "sec": 152.57,
-          "pct": 1.31,
-          "cases": 1,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 152.57,
-          "cat": "Plugins & Reload"
-        },
-        {
-          "mod": "e2e.test_dashboard_topic_processing",
-          "sec": 151.87,
-          "pct": 1.31,
-          "cases": 22,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 6.9,
-          "cat": "Topic & Memory Lifecycle"
         },
         {
           "mod": "e2e.test_owner_recovery_http",
-          "sec": 143.33,
-          "pct": 1.23,
+          "sec": 146.57,
+          "pct": 1.5,
           "cases": 22,
           "skipped": 0,
           "failed": 0,
-          "avg_sec": 6.51,
+          "avg_sec": 6.66,
           "cat": "Other E2E"
         },
         {
-          "mod": "e2e.test_experience_encoding_worker",
-          "sec": 143.32,
-          "pct": 1.23,
-          "cases": 3,
+          "mod": "e2e.test_plugin_reload",
+          "sec": 145.61,
+          "pct": 1.49,
+          "cases": 4,
           "skipped": 0,
           "failed": 0,
-          "avg_sec": 47.77,
-          "cat": "Other E2E"
-        },
-        {
-          "mod": "e2e.test_artifact_tags",
-          "sec": 143.14,
-          "pct": 1.23,
-          "cases": 24,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 5.96,
-          "cat": "Other E2E"
-        },
-        {
-          "mod": "e2e.test_recall_manifest",
-          "sec": 126.83,
-          "pct": 1.09,
-          "cases": 13,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 9.76,
-          "cat": "Other E2E"
-        },
-        {
-          "mod": "e2e.test_runtime_server",
-          "sec": 122.95,
-          "pct": 1.06,
-          "cases": 25,
-          "skipped": 3,
-          "failed": 0,
-          "avg_sec": 4.92,
-          "cat": "Other E2E"
+          "avg_sec": 36.4,
+          "cat": "Plugins & Reload"
         },
         {
           "mod": "e2e.test_atomic_memory_prepare_lifecycle",
-          "sec": 120.95,
-          "pct": 1.04,
+          "sec": 139.33,
+          "pct": 1.43,
           "cases": 18,
           "skipped": 0,
           "failed": 0,
-          "avg_sec": 6.72,
-          "cat": "Other E2E"
-        },
-        {
-          "mod": "e2e.test_systemone_example",
-          "sec": 119.95,
-          "pct": 1.03,
-          "cases": 7,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 17.14,
-          "cat": "Other E2E"
-        },
-        {
-          "mod": "e2e.test_context_text_assembly",
-          "sec": 119.86,
-          "pct": 1.03,
-          "cases": 25,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 4.79,
-          "cat": "Other E2E"
-        },
-        {
-          "mod": "e2e.test_atomic_memory_grant_migration",
-          "sec": 111.01,
-          "pct": 0.95,
-          "cases": 42,
-          "skipped": 26,
-          "failed": 0,
-          "avg_sec": 2.64,
+          "avg_sec": 7.74,
           "cat": "Other E2E"
         },
         {
           "mod": "e2e.test_atomic_memory_search_authorization_snapshot",
-          "sec": 109.57,
-          "pct": 0.94,
+          "sec": 137.89,
+          "pct": 1.41,
           "cases": 40,
           "skipped": 20,
           "failed": 0,
-          "avg_sec": 2.74,
+          "avg_sec": 3.45,
           "cat": "Access Control & Authz"
         },
         {
-          "mod": "e2e.test_rfc2086_worker_acceptance",
-          "sec": 103.21,
-          "pct": 0.89,
-          "cases": 2,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 51.61,
-          "cat": "Other E2E"
-        },
-        {
-          "mod": "e2e.test_topic_memory_privacy",
-          "sec": 100.99,
-          "pct": 0.87,
-          "cases": 2,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 50.5,
-          "cat": "Access Control & Authz"
-        },
-        {
-          "mod": "e2e.test_local_model_persistence_e2e",
-          "sec": 98.98,
-          "pct": 0.85,
-          "cases": 1,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 98.98,
-          "cat": "Serial E2E (shard 0)"
-        },
-        {
-          "mod": "e2e.test_plugin_change_evidence",
-          "sec": 98.04,
-          "pct": 0.84,
-          "cases": 2,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 49.02,
-          "cat": "Plugins & Reload"
-        },
-        {
-          "mod": "e2e.test_gateway_target_real_process",
-          "sec": 93.77,
-          "pct": 0.81,
+          "mod": "e2e.test_observability",
+          "sec": 130.97,
+          "pct": 1.34,
           "cases": 18,
           "skipped": 0,
           "failed": 0,
-          "avg_sec": 5.21,
+          "avg_sec": 7.28,
+          "cat": "Logging & Observability"
+        },
+        {
+          "mod": "e2e.test_artifact_tags",
+          "sec": 118.94,
+          "pct": 1.22,
+          "cases": 24,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 4.96,
+          "cat": "Other E2E"
+        },
+        {
+          "mod": "e2e.test_plugins",
+          "sec": 118.49,
+          "pct": 1.21,
+          "cases": 5,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 23.7,
+          "cat": "Plugins & Reload"
+        },
+        {
+          "mod": "e2e.test_managed_worker_startup",
+          "sec": 117.75,
+          "pct": 1.2,
+          "cases": 14,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 8.41,
+          "cat": "Archive & Managed Ops"
+        },
+        {
+          "mod": "e2e.test_context_text_assembly",
+          "sec": 117.36,
+          "pct": 1.2,
+          "cases": 25,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 4.69,
+          "cat": "Other E2E"
+        },
+        {
+          "mod": "e2e.test_plugin_archive",
+          "sec": 111.57,
+          "pct": 1.14,
+          "cases": 1,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 111.57,
+          "cat": "Plugins & Reload"
+        },
+        {
+          "mod": "e2e.test_server_uds",
+          "sec": 108.7,
+          "pct": 1.11,
+          "cases": 8,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 13.59,
           "cat": "Gateway & UDS"
         },
         {
-          "mod": "e2e.test_worker_model_usage",
-          "sec": 93.38,
-          "pct": 0.8,
-          "cases": 7,
-          "skipped": 2,
-          "failed": 0,
-          "avg_sec": 13.34,
-          "cat": "Other E2E"
-        },
-        {
-          "mod": "e2e.test_minimax_diagnostics_http",
-          "sec": 91.0,
-          "pct": 0.78,
-          "cases": 12,
+          "mod": "e2e.test_gateway_target_real_process",
+          "sec": 107.71,
+          "pct": 1.1,
+          "cases": 18,
           "skipped": 0,
           "failed": 0,
-          "avg_sec": 7.58,
+          "avg_sec": 5.98,
+          "cat": "Gateway & UDS"
+        },
+        {
+          "mod": "e2e.test_atomic_memory_grant_migration",
+          "sec": 106.25,
+          "pct": 1.09,
+          "cases": 42,
+          "skipped": 26,
+          "failed": 0,
+          "avg_sec": 2.53,
           "cat": "Other E2E"
         },
         {
-          "mod": "e2e.test_scheduled_experience_incubation",
-          "sec": 88.41,
-          "pct": 0.76,
-          "cases": 6,
-          "skipped": 2,
+          "mod": "e2e.test_recall_manifest",
+          "sec": 100.39,
+          "pct": 1.03,
+          "cases": 13,
+          "skipped": 0,
           "failed": 0,
-          "avg_sec": 14.73,
-          "cat": "Other E2E"
-        },
-        {
-          "mod": "e2e.test_atomic_memory_migration_evidence",
-          "sec": 84.07,
-          "pct": 0.72,
-          "cases": 99,
-          "skipped": 66,
-          "failed": 0,
-          "avg_sec": 0.85,
+          "avg_sec": 7.72,
           "cat": "Other E2E"
         },
         {
           "mod": "e2e.test_managed_archive_recovery",
-          "sec": 82.32,
-          "pct": 0.71,
+          "sec": 93.62,
+          "pct": 0.96,
           "cases": 8,
           "skipped": 0,
           "failed": 0,
-          "avg_sec": 10.29,
+          "avg_sec": 11.7,
+          "cat": "Other E2E"
+        },
+        {
+          "mod": "e2e.test_runtime_server",
+          "sec": 88.77,
+          "pct": 0.91,
+          "cases": 25,
+          "skipped": 3,
+          "failed": 0,
+          "avg_sec": 3.55,
+          "cat": "Other E2E"
+        },
+        {
+          "mod": "e2e.test_plugin_change_evidence",
+          "sec": 80.42,
+          "pct": 0.82,
+          "cases": 2,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 40.21,
+          "cat": "Plugins & Reload"
+        },
+        {
+          "mod": "e2e.test_atomic_memory_related_embedding",
+          "sec": 75.98,
+          "pct": 0.78,
+          "cases": 42,
+          "skipped": 8,
+          "failed": 0,
+          "avg_sec": 1.81,
           "cat": "Other E2E"
         },
         {
           "mod": "e2e.test_plugin_access",
-          "sec": 79.09,
-          "pct": 0.68,
+          "sec": 70.6,
+          "pct": 0.72,
           "cases": 3,
           "skipped": 0,
           "failed": 0,
-          "avg_sec": 26.36,
+          "avg_sec": 23.53,
           "cat": "Plugins & Reload"
         },
         {
-          "mod": "e2e.test_zcode_service_chain",
-          "sec": 78.51,
-          "pct": 0.67,
-          "cases": 7,
+          "mod": "e2e.test_minimax_diagnostics_http",
+          "sec": 69.94,
+          "pct": 0.72,
+          "cases": 12,
           "skipped": 0,
           "failed": 0,
-          "avg_sec": 11.22,
-          "cat": "Serial E2E (shard 0)"
-        },
-        {
-          "mod": "e2e.test_topic_memory_product_chain",
-          "sec": 72.76,
-          "pct": 0.63,
-          "cases": 20,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 3.64,
-          "cat": "Topic & Memory Lifecycle"
-        },
-        {
-          "mod": "e2e.test_candidate_ownership_migration",
-          "sec": 72.51,
-          "pct": 0.62,
-          "cases": 4,
-          "skipped": 0,
-          "failed": 0,
-          "avg_sec": 18.13,
+          "avg_sec": 5.83,
           "cat": "Other E2E"
         },
         {
-          "mod": "e2e.test_local_dashboard_access",
-          "sec": 71.62,
-          "pct": 0.62,
-          "cases": 11,
-          "skipped": 6,
-          "failed": 0,
-          "avg_sec": 6.51,
-          "cat": "Dashboard E2E"
-        },
-        {
-          "mod": "e2e.test_topic_memory_terminal_frontier",
-          "sec": 70.37,
-          "pct": 0.6,
-          "cases": 2,
+          "mod": "e2e.test_candidate_ownership_migration",
+          "sec": 68.49,
+          "pct": 0.7,
+          "cases": 4,
           "skipped": 0,
           "failed": 0,
-          "avg_sec": 35.19,
-          "cat": "Topic & Memory Lifecycle"
+          "avg_sec": 17.12,
+          "cat": "Other E2E"
+        },
+        {
+          "mod": "e2e.test_systemone_example",
+          "sec": 68.23,
+          "pct": 0.7,
+          "cases": 7,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 9.75,
+          "cat": "Other E2E"
+        },
+        {
+          "mod": "e2e.test_atomic_memory_migration_evidence",
+          "sec": 67.4,
+          "pct": 0.69,
+          "cases": 99,
+          "skipped": 66,
+          "failed": 0,
+          "avg_sec": 0.68,
+          "cat": "Other E2E"
+        },
+        {
+          "mod": "e2e.test_capture_coverage",
+          "sec": 62.34,
+          "pct": 0.64,
+          "cases": 4,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 15.59,
+          "cat": "Other E2E"
+        },
+        {
+          "mod": "e2e.test_atomic_memory_artifact_search",
+          "sec": 62.02,
+          "pct": 0.63,
+          "cases": 8,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 7.75,
+          "cat": "Other E2E"
+        },
+        {
+          "mod": "e2e.test_zcode_service_chain",
+          "sec": 58.86,
+          "pct": 0.6,
+          "cases": 7,
+          "skipped": 0,
+          "failed": 0,
+          "avg_sec": 8.41,
+          "cat": "Serial E2E (shard 0)"
+        },
+        {
+          "mod": "e2e.test_plugin_storage",
+          "sec": 58.07,
+          "pct": 0.59,
+          "cases": 3,
+          "skipped": 2,
+          "failed": 0,
+          "avg_sec": 19.36,
+          "cat": "Plugins & Reload"
+        },
+        {
+          "mod": "e2e.test_scheduled_experience_incubation",
+          "sec": 54.91,
+          "pct": 0.56,
+          "cases": 6,
+          "skipped": 2,
+          "failed": 0,
+          "avg_sec": 9.15,
+          "cat": "Other E2E"
+        },
+        {
+          "mod": "e2e.test_provider_observability",
+          "sec": 52.5,
+          "pct": 0.54,
+          "cases": 7,
+          "skipped": 2,
+          "failed": 0,
+          "avg_sec": 7.5,
+          "cat": "Logging & Observability"
         },
         {
           "mod": "e2e.test_plugin_hosts",
-          "sec": 67.9,
-          "pct": 0.58,
+          "sec": 51.86,
+          "pct": 0.53,
           "cases": 2,
           "skipped": 0,
           "failed": 0,
-          "avg_sec": 33.95,
+          "avg_sec": 25.93,
           "cat": "Plugins & Reload"
+        },
+        {
+          "mod": "e2e.test_worker_model_usage",
+          "sec": 51.32,
+          "pct": 0.53,
+          "cases": 7,
+          "skipped": 2,
+          "failed": 0,
+          "avg_sec": 7.33,
+          "cat": "Other E2E"
+        },
+        {
+          "mod": "e2e.test_candidate_schema_upgrade",
+          "sec": 50.96,
+          "pct": 0.52,
+          "cases": 39,
+          "skipped": 2,
+          "failed": 0,
+          "avg_sec": 1.31,
+          "cat": "Other E2E"
+        },
+        {
+          "mod": "e2e.test_atomic_artifact_search_http",
+          "sec": 50.12,
+          "pct": 0.51,
+          "cases": 17,
+          "skipped": 10,
+          "failed": 0,
+          "avg_sec": 2.95,
+          "cat": "Other E2E"
         }
       ],
       "slowest_cases": [
         {
           "mod": "e2e.test_gateway_http1_lifecycle",
           "name": "test_real_core_uds_staged_shutdown[earlier_request]",
-          "sec": 191.11
+          "sec": 188.23
         },
         {
           "mod": "e2e.test_plugin_archive",
           "name": "test_cli_restores_plugin_history_and_custom_sources_without_running_plugins",
-          "sec": 152.57
-        },
-        {
-          "mod": "e2e.test_local_model_persistence_e2e",
-          "name": "test_real_server_model_persistence_generation_embedding_and_migration_gate",
-          "sec": 98.98
+          "sec": 111.57
         },
         {
           "mod": "e2e.test_source_plugins",
           "name": "test_server_and_device_runners_collect_assigned_targets",
-          "sec": 98.32
+          "sec": 77.28
         },
         {
           "mod": "e2e.test_plugin_reload",
           "name": "test_each_host_startup_phase_has_its_own_time_limit",
-          "sec": 79.17
-        },
-        {
-          "mod": "e2e.test_plugins",
-          "name": "test_plugin_source_allowlist_applies_to_generic_and_plugin_routes",
-          "sec": 77.53
-        },
-        {
-          "mod": "e2e.test_source_plugins",
-          "name": "test_device_runner_keeps_its_name_and_a_failing_plugin_does_not_stop_the_others",
-          "sec": 72.39
-        },
-        {
-          "mod": "e2e.test_plugin_change_evidence",
-          "name": "test_a_background_write_does_not_revise_a_draft_forgotten_after_it_was_read",
-          "sec": 71.57
-        },
-        {
-          "mod": "e2e.test_topic_memory_privacy",
-          "name": "test_topic_worker_enforces_privacy_and_preserves_source_for_retry[before_release]",
-          "sec": 64.11
+          "sec": 61.62
         },
         {
           "mod": "e2e.test_managed_database_admission",
           "name": "test_start_restart_and_program_repair_retain_exact_memory_and_configuration",
-          "sec": 63.12
-        },
-        {
-          "mod": "e2e.test_server_uds",
-          "name": "test_cli_uds_authorization_context_and_process_restarts",
-          "sec": 59.97
-        },
-        {
-          "mod": "e2e.test_plugin_reload",
-          "name": "test_symbolic_link_switches_and_rejected_definitions_keep_the_loaded_version",
-          "sec": 56.46
-        },
-        {
-          "mod": "e2e.test_rfc2086_worker_acceptance",
-          "name": "test_privacy_rejection_keeps_source_pending_and_recovers_after_restart[off]",
-          "sec": 54.36
-        },
-        {
-          "mod": "e2e.test_experience_encoding_worker",
-          "name": "test_experience_encoding_worker_keeps_blocked_work_and_recovers_after_restart[shadow]",
-          "sec": 53.16
-        },
-        {
-          "mod": "e2e.test_scheduled_experience_incubation",
-          "name": "test_scheduler_incubates_task_outcome_once_and_preserves_review_gating[False]",
-          "sec": 52.95
-        },
-        {
-          "mod": "e2e.test_managed_database_admission",
-          "name": "test_writes_invalidate_restart_approval_and_stop_then_fresh_start_preserves_them",
-          "sec": 49.94
-        },
-        {
-          "mod": "e2e.test_topic_memory_terminal_frontier",
-          "name": "test_http_recovery_preserves_blocks_across_restart_and_processing_mode_changes[newer-intent-after-claim]",
-          "sec": 49.54
-        },
-        {
-          "mod": "e2e.test_topic_memory_product_chain",
-          "name": "test_e2_configured_provider_runs_hybrid_and_controlled_fallback",
-          "sec": 49.53
-        },
-        {
-          "mod": "e2e.test_rfc2086_worker_acceptance",
-          "name": "test_privacy_rejection_keeps_source_pending_and_recovers_after_restart[active]",
-          "sec": 48.85
+          "sec": 58.87
         },
         {
           "mod": "e2e.test_plugin_storage",
           "name": "test_plugin_storage_is_shared_by_host_and_workers_and_survives_a_restart[sqlite]",
-          "sec": 48.71
+          "sec": 58.06
         },
         {
-          "mod": "e2e.test_experience_encoding_worker",
-          "name": "test_experience_encoding_worker_keeps_blocked_work_and_recovers_after_restart[active]",
-          "sec": 47.09
+          "mod": "e2e.test_plugin_change_evidence",
+          "name": "test_a_background_write_does_not_revise_a_draft_forgotten_after_it_was_read",
+          "sec": 52.02
         },
         {
-          "mod": "e2e.test_topic_memory_head_conflict",
-          "name": "test_http_replaces_during_generation_never_block_the_spawned_topic_worker",
-          "sec": 45.39
+          "mod": "e2e.test_local_model_persistence_e2e",
+          "name": "test_real_server_model_persistence_generation_embedding_and_migration_gate",
+          "sec": 49.26
         },
         {
-          "mod": "e2e.test_plugin_reload",
-          "name": "test_server_reloads_added_updated_and_removed_plugins",
-          "sec": 43.27
+          "mod": "e2e.test_source_plugins",
+          "name": "test_device_runner_keeps_its_name_and_a_failing_plugin_does_not_stop_the_others",
+          "sec": 43.0
         },
         {
-          "mod": "e2e.test_experience_encoding_worker",
-          "name": "test_experience_encoding_worker_keeps_blocked_work_and_recovers_after_restart[off]",
-          "sec": 43.07
-        },
-        {
-          "mod": "e2e.test_plugin_access",
-          "name": "test_plugin_family_reads_and_direct_writes_need_the_callers_permission",
-          "sec": 42.33
+          "mod": "e2e.test_artifact_supervisor_real",
+          "name": "test_supervisor_acceptance_retrieves_scope_owned_topics",
+          "sec": 38.78
         },
         {
           "mod": "e2e.test_gateway_http1_lifecycle",
           "name": "test_real_core_uds_staged_shutdown[expiry]",
-          "sec": 41.27
+          "sec": 38.16
         },
         {
-          "mod": "e2e.test_worker_logging",
-          "name": "test_worker_completion_does_not_wait_for_slow_log_consumer",
-          "sec": 41.11
+          "mod": "e2e.test_topic_memory_terminal_frontier",
+          "name": "test_http_recovery_preserves_blocks_across_restart_and_processing_mode_changes[newer-intent-after-claim]",
+          "sec": 36.59
+        },
+        {
+          "mod": "e2e.test_scheduled_experience_incubation",
+          "name": "test_scheduler_incubates_task_outcome_once_and_preserves_review_gating[False]",
+          "sec": 36.58
         },
         {
           "mod": "e2e.test_source_plugins",
           "name": "test_runner_registration_ownership_and_target_fencing",
-          "sec": 40.24
+          "sec": 35.16
+        },
+        {
+          "mod": "e2e.test_plugins",
+          "name": "test_plugin_source_allowlist_applies_to_generic_and_plugin_routes",
+          "sec": 34.73
+        },
+        {
+          "mod": "e2e.test_gateway_http1_lifecycle",
+          "name": "test_real_core_uds_staged_shutdown[fallback]",
+          "sec": 34.61
+        },
+        {
+          "mod": "e2e.test_plugin_pages",
+          "name": "test_plugin_page_is_sandboxed_and_forwards_only_same_origin_session_requests",
+          "sec": 34.05
+        },
+        {
+          "mod": "e2e.test_plugins",
+          "name": "test_generic_source_api_writes_plugin_source_types",
+          "sec": 33.24
+        },
+        {
+          "mod": "e2e.test_plugin_reload",
+          "name": "test_symbolic_link_switches_and_rejected_definitions_keep_the_loaded_version",
+          "sec": 32.4
         },
         {
           "mod": "e2e.test_systemone_example",
           "name": "test_experiment_persists_actual_results_across_processes_and_server_restart[advisory-yes]",
-          "sec": 39.96
+          "sec": 31.69
+        },
+        {
+          "mod": "e2e.test_server_uds",
+          "name": "test_cli_uds_authorization_context_and_process_restarts",
+          "sec": 31.41
+        },
+        {
+          "mod": "e2e.test_plugin_hosts",
+          "name": "test_plugin_hosts_cancel_timed_out_calls_replace_blocked_hosts_and_grow_under_load",
+          "sec": 29.38
+        },
+        {
+          "mod": "e2e.test_plugin_change_evidence",
+          "name": "test_an_edit_that_keeps_its_sources_commits_and_records_the_submitted_content",
+          "sec": 28.4
+        },
+        {
+          "mod": "e2e.test_plugin_access",
+          "name": "test_plugin_scopes_list_only_readable_own_scopes_and_update_checks_admin_first",
+          "sec": 27.21
+        },
+        {
+          "mod": "e2e.test_topic_memory_head_conflict",
+          "name": "test_http_replaces_during_generation_never_block_the_spawned_topic_worker",
+          "sec": 26.48
+        },
+        {
+          "mod": "e2e.test_gateway_authentication",
+          "name": "test_loopback_listener_retains_no_key_compatibility[::1]",
+          "sec": 26.47
         },
         {
           "mod": "e2e.test_codex_service_chain",
           "name": "test_codex_tool_binding_keeps_an_unscoped_source_query_unscoped",
-          "sec": 38.72
+          "sec": 25.91
+        },
+        {
+          "mod": "e2e.test_plugin_reload",
+          "name": "test_server_reloads_added_updated_and_removed_plugins",
+          "sec": 25.9
+        },
+        {
+          "mod": "e2e.test_plugin_reload",
+          "name": "test_servers_sharing_a_data_directory_keep_each_others_version_snapshots",
+          "sec": 25.69
+        },
+        {
+          "mod": "e2e.test_plugin_access",
+          "name": "test_plugin_family_reads_and_direct_writes_need_the_callers_permission",
+          "sec": 25.27
         }
       ]
     }

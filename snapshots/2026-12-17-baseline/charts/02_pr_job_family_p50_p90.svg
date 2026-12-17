@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="576" viewBox="0 0 960 576" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+  <rect x="0.5" y="0.5" width="959" height="575" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="24" y="32" font-size="16" font-weight="600" fill="#0f172a">Job Family Latency Across 37 Green PRs (P50 vs P90)</text>
+  <text x="24" y="52" font-size="12" fill="#475569">Python test jobs hit 34-39m queue P90 during bursts; e2e shard 0 runs 3.9m slower than shard 1 at P50 (n=65)</text>
+  <rect x="24" y="64" width="12" height="10" rx="2" fill="#2563eb"/>
+  <text x="42" y="73" font-size="12" fill="#475569">Run P50</text>
+  <rect x="115" y="64" width="12" height="10" rx="2" fill="#f59e0b"/>
+  <text x="133" y="73" font-size="12" fill="#475569">Queue P50</text>
+  <line x1="220" y1="69" x2="242" y2="69" stroke="#dc2626" stroke-width="2"/>
+  <circle cx="242" cy="69" r="3.5" fill="#dc2626"/>
+  <text x="252" y="73" font-size="12" fill="#475569">Total P90 (queue + run tail)</text>
+  <line x1="250.0" y1="86" x2="250.0" y2="550" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="250.0" y="568" text-anchor="middle" font-size="12" fill="#475569">0m</text>
+  <line x1="350.4" y1="86" x2="350.4" y2="550" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="350.4" y="568" text-anchor="middle" font-size="12" fill="#475569">10m</text>
+  <line x1="450.8" y1="86" x2="450.8" y2="550" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="450.8" y="568" text-anchor="middle" font-size="12" fill="#475569">20m</text>
+  <line x1="551.2" y1="86" x2="551.2" y2="550" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="551.2" y="568" text-anchor="middle" font-size="12" fill="#475569">30m</text>
+  <line x1="651.6" y1="86" x2="651.6" y2="550" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="651.6" y="568" text-anchor="middle" font-size="12" fill="#475569">40m</text>
+  <line x1="752.0" y1="86" x2="752.0" y2="550" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="752.0" y="568" text-anchor="middle" font-size="12" fill="#475569">50m</text>
+  <text x="240" y="108" text-anchor="end" font-size="12" font-weight="400" fill="#0f172a">gateway-validation (n=6)</text>
+  <line x1="418.7" y1="103" x2="491.9" y2="103" stroke="#dc2626" stroke-width="1.8" opacity="0.65"/>
+  <circle cx="491.9" cy="103" r="3.8" fill="#dc2626"/>
+  <rect x="250" y="95" width="159.6" height="16" rx="2" fill="#2563eb"/>
+  <rect x="409.6" y="95" width="9.0" height="16" rx="2" fill="#f59e0b"/>
+  <text x="499.9" y="107" font-size="11" fill="#475569">rP50 15.9m · qP90 8.0m · P90 24.1m</text>
+  <text x="240" y="140" text-anchor="end" font-size="12" font-weight="400" fill="#0f172a">desktop-validation (n=96)</text>
+  <line x1="411.6" y1="135" x2="575.3" y2="135" stroke="#dc2626" stroke-width="1.8" opacity="0.65"/>
+  <circle cx="575.3" cy="135" r="3.8" fill="#dc2626"/>
+  <rect x="250" y="127" width="160.6" height="16" rx="2" fill="#2563eb"/>
+  <rect x="410.6" y="127" width="1.0" height="16" rx="2" fill="#f59e0b"/>
+  <text x="583.3" y="139" font-size="11" fill="#475569">rP50 16.0m · qP90 8.7m · P90 32.4m</text>
+  <text x="240" y="172" text-anchor="end" font-size="12" font-weight="400" fill="#0f172a">windows-unit-portability (n=26)</text>
+  <line x1="409.6" y1="167" x2="429.7" y2="167" stroke="#dc2626" stroke-width="1.8" opacity="0.65"/>
+  <circle cx="429.7" cy="167" r="3.8" fill="#dc2626"/>
+  <rect x="250" y="159" width="159.6" height="16" rx="2" fill="#2563eb"/>
+  <text x="437.7" y="171" font-size="11" fill="#475569">rP50 15.9m · qP90 0.0m · P90 17.9m</text>
+  <text x="240" y="204" text-anchor="end" font-size="12" font-weight="600" fill="#dc2626">tests (e2e, shard 0) (n=65)</text>
+  <line x1="353.4" y1="199" x2="719.8" y2="199" stroke="#dc2626" stroke-width="1.8" opacity="0.65"/>
+  <circle cx="719.8" cy="199" r="3.8" fill="#dc2626"/>
+  <rect x="250" y="191" width="97.4" height="16" rx="2" fill="#2563eb"/>
+  <rect x="347.4" y="191" width="6.0" height="16" rx="2" fill="#f59e0b"/>
+  <text x="727.8" y="203" font-size="11" fill="#475569">rP50 9.7m · qP90 37.1m · P90 46.8m</text>
+  <text x="240" y="236" text-anchor="end" font-size="12" font-weight="400" fill="#0f172a">managed-resource-candidates (n=132)</text>
+  <line x1="339.4" y1="231" x2="593.3" y2="231" stroke="#dc2626" stroke-width="1.8" opacity="0.65"/>
+  <circle cx="593.3" cy="231" r="3.8" fill="#dc2626"/>
+  <rect x="250" y="223" width="88.3" height="16" rx="2" fill="#2563eb"/>
+  <rect x="338.3" y="223" width="1.0" height="16" rx="2" fill="#f59e0b"/>
+  <text x="601.3" y="235" font-size="11" fill="#475569">rP50 8.8m · qP90 16.8m · P90 34.2m</text>
+  <text x="240" y="268" text-anchor="end" font-size="12" font-weight="600" fill="#dc2626">tests (unit) (n=78)</text>
+  <line x1="353.4" y1="263" x2="707.8" y2="263" stroke="#dc2626" stroke-width="1.8" opacity="0.65"/>
+  <circle cx="707.8" cy="263" r="3.8" fill="#dc2626"/>
+  <rect x="250" y="255" width="98.4" height="16" rx="2" fill="#2563eb"/>
+  <rect x="348.4" y="255" width="5.0" height="16" rx="2" fill="#f59e0b"/>
+  <text x="715.8" y="267" font-size="11" fill="#475569">rP50 9.8m · qP90 34.3m · P90 45.6m</text>
+  <text x="240" y="300" text-anchor="end" font-size="12" font-weight="600" fill="#dc2626">tests (e2e, shard 1) (n=65)</text>
+  <line x1="344.4" y1="295" x2="684.7" y2="295" stroke="#dc2626" stroke-width="1.8" opacity="0.65"/>
+  <circle cx="684.7" cy="295" r="3.8" fill="#dc2626"/>
+  <rect x="250" y="287" width="58.2" height="16" rx="2" fill="#2563eb"/>
+  <rect x="308.2" y="287" width="36.1" height="16" rx="2" fill="#f59e0b"/>
+  <text x="692.7" y="299" font-size="11" fill="#475569">rP50 5.8m · qP90 39.0m · P90 43.3m</text>
+  <text x="240" y="332" text-anchor="end" font-size="12" font-weight="400" fill="#0f172a">check-website (n=32)</text>
+  <line x1="346.4" y1="327" x2="367.5" y2="327" stroke="#dc2626" stroke-width="1.8" opacity="0.65"/>
+  <circle cx="367.5" cy="327" r="3.8" fill="#dc2626"/>
+  <rect x="250" y="319" width="92.4" height="16" rx="2" fill="#2563eb"/>
+  <rect x="342.4" y="319" width="4.0" height="16" rx="2" fill="#f59e0b"/>
+  <text x="375.5" y="331" font-size="11" fill="#475569">rP50 9.2m · qP90 0.5m · P90 11.7m</text>
+  <text x="240" y="364" text-anchor="end" font-size="12" font-weight="400" fill="#0f172a">script-installation (n=75)</text>
+  <line x1="332.3" y1="359" x2="392.6" y2="359" stroke="#dc2626" stroke-width="1.8" opacity="0.65"/>
+  <circle cx="392.6" cy="359" r="3.8" fill="#dc2626"/>
+  <rect x="250" y="351" width="82.3" height="16" rx="2" fill="#2563eb"/>
+  <text x="400.6" y="363" font-size="11" fill="#475569">rP50 8.2m · qP90 5.4m · P90 14.2m</text>
+  <text x="240" y="396" text-anchor="end" font-size="12" font-weight="400" fill="#0f172a">native-service (n=66)</text>
+  <line x1="305.2" y1="391" x2="361.4" y2="391" stroke="#dc2626" stroke-width="1.8" opacity="0.65"/>
+  <circle cx="361.4" cy="391" r="3.8" fill="#dc2626"/>
+  <rect x="250" y="383" width="55.2" height="16" rx="2" fill="#2563eb"/>
+  <text x="369.4" y="395" font-size="11" fill="#475569">rP50 5.5m · qP90 5.1m · P90 11.1m</text>
+  <text x="240" y="428" text-anchor="end" font-size="12" font-weight="400" fill="#0f172a">knowledge-base (n=5)</text>
+  <line x1="317.3" y1="423" x2="320.3" y2="423" stroke="#dc2626" stroke-width="1.8" opacity="0.65"/>
+  <circle cx="320.3" cy="423" r="3.8" fill="#dc2626"/>
+  <rect x="250" y="415" width="62.2" height="16" rx="2" fill="#2563eb"/>
+  <rect x="312.2" y="415" width="5.0" height="16" rx="2" fill="#f59e0b"/>
+  <text x="328.3" y="427" font-size="11" fill="#475569">rP50 6.2m · qP90 0.5m · P90 7.0m</text>
+  <text x="240" y="460" text-anchor="end" font-size="12" font-weight="400" fill="#0f172a">harness-validation (n=44)</text>
+  <line x1="304.2" y1="455" x2="321.3" y2="455" stroke="#dc2626" stroke-width="1.8" opacity="0.65"/>
+  <circle cx="321.3" cy="455" r="3.8" fill="#dc2626"/>
+  <rect x="250" y="447" width="49.2" height="16" rx="2" fill="#2563eb"/>
+  <rect x="299.2" y="447" width="5.0" height="16" rx="2" fill="#f59e0b"/>
+  <text x="329.3" y="459" font-size="11" fill="#475569">rP50 4.9m · qP90 1.8m · P90 7.1m</text>
+  <text x="240" y="492" text-anchor="end" font-size="12" font-weight="400" fill="#0f172a">host / package suites (n=358)</text>
+  <line x1="295.2" y1="487" x2="343.4" y2="487" stroke="#dc2626" stroke-width="1.8" opacity="0.65"/>
+  <circle cx="343.4" cy="487" r="3.8" fill="#dc2626"/>
+  <rect x="250" y="479" width="40.2" height="16" rx="2" fill="#2563eb"/>
+  <rect x="290.2" y="479" width="5.0" height="16" rx="2" fill="#f59e0b"/>
+  <text x="351.4" y="491" font-size="11" fill="#475569">rP50 4.0m · qP90 1.7m · P90 9.3m</text>
+  <text x="240" y="524" text-anchor="end" font-size="12" font-weight="400" fill="#0f172a">upgrade-acceptance (n=132)</text>
+  <line x1="293.2" y1="519" x2="309.2" y2="519" stroke="#dc2626" stroke-width="1.8" opacity="0.65"/>
+  <circle cx="309.2" cy="519" r="3.8" fill="#dc2626"/>
+  <rect x="250" y="511" width="38.1" height="16" rx="2" fill="#2563eb"/>
+  <rect x="288.1" y="511" width="5.0" height="16" rx="2" fill="#f59e0b"/>
+  <text x="317.2" y="523" font-size="11" fill="#475569">rP50 3.8m · qP90 1.4m · P90 5.9m</text>
+</svg>
