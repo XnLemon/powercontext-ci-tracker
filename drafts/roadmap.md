@@ -1,6 +1,6 @@
-# Working Draft: Issue #3344 Roadmap & Concrete Code References (Private Sandbox)
+# Working Notes: Issue #3344 Roadmap & Concrete Code References
 
-> **Status**: Internal working draft in private tracker repo — **not yet published as an RFC**.
+> **Status**: Working reference notes backing [rfcs/0000-test-suite-pruning-and-ci-tiering.md](../rfcs/0000-test-suite-pruning-and-ci-tiering.md).
 > Every example below links directly to exact files & line ranges in `oceanbase/powercontext` (`master` baseline) for verification before drafting formal RFCs for `@PsiACE`.
 
 ---

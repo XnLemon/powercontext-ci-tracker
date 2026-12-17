@@ -1,7 +1,7 @@
 # Issue #3344 Automated Test Triage Backlog (`2026-12-17-baseline`)
 
 > Generated from static scan of `tests/` + clean passing CI JUnit timings (Run `49696364507`, 0 fail).
-> This is a working triage list in the private tracker repo to guide Phase 1–3 cleanup and PR/Nightly tiering.
+> This is an automated working triage list in [XnLemon/powercontext-ci-tracker](https://github.com/XnLemon/powercontext-ci-tracker) to guide Phase 1–3 cleanup and PR/Nightly tiering.
 
 ## Triage Summary
 

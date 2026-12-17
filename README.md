@@ -1,6 +1,8 @@
 # PowerContext CI & Test Suite Tracker (`#3344`)
 
-Private tracking repository for [oceanbase/powercontext#3344](https://github.com/oceanbase/powercontext/issues/3344) (*Tracking: prune low-value and implementation-coupled tests*).
+Public tracking repository for [oceanbase/powercontext#3344](https://github.com/oceanbase/powercontext/issues/3344) (*Tracking: prune low-value and implementation-coupled tests*).
+
+> **RFC Proposal (Ready for Discussion)**: [rfcs/0000-test-suite-pruning-and-ci-tiering.md](rfcs/0000-test-suite-pruning-and-ci-tiering.md)
 
 Tracks **repo-wide PR CI distributions (P50 / P90 / Max across tiers & job families)**, clean passing JUnit module timings, static test-suite coupling metrics, high-DPI PNG/SVG charts, and weekly before/after diffs for RFC reviews and weekly DM follow-ups.
 
@@ -28,7 +30,7 @@ Tracks **repo-wide PR CI distributions (P50 / P90 / Max across tiers & job famil
 
 ## Baseline Results (`2026-12-17-baseline`)
 
-> Full tables & copyable GitHub Mermaid blocks: [snapshots/2026-12-17-baseline/report.md](snapshots/2026-12-17-baseline/report.md) · File-level triage backlog: [snapshots/2026-12-17-baseline/triage.md](snapshots/2026-12-17-baseline/triage.md) · Private roadmap draft: [drafts/roadmap.md](drafts/roadmap.md) · Offline dashboard: [snapshots/2026-12-17-baseline/dashboard.html](snapshots/2026-12-17-baseline/dashboard.html)
+> Full tables & copyable GitHub Mermaid blocks: [snapshots/2026-12-17-baseline/report.md](snapshots/2026-12-17-baseline/report.md) · File-level triage backlog: [snapshots/2026-12-17-baseline/triage.md](snapshots/2026-12-17-baseline/triage.md) · RFC proposal: [rfcs/0000-test-suite-pruning-and-ci-tiering.md](rfcs/0000-test-suite-pruning-and-ci-tiering.md) · Offline dashboard: [snapshots/2026-12-17-baseline/dashboard.html](snapshots/2026-12-17-baseline/dashboard.html)
 
 ### Key Baseline Numbers
 
@@ -75,8 +77,10 @@ Tracks **repo-wide PR CI distributions (P50 / P90 / Max across tiers & job famil
 
 ```text
 .
+├── rfcs/
+│   └── 0000-test-suite-pruning-and-ci-tiering.md  # Polished RFC proposal (Discussion-ready, with baseline & pilot charts)
 ├── drafts/
-│   └── roadmap.md              # Private working draft: 3-phase roadmap (Cleanup -> E2E Boundary -> PR/Nightly)
+│   └── roadmap.md              # Working roadmap & exact code refs (Cleanup -> E2E Boundary -> PR/Nightly)
 ├── experiments/
 │   ├── 2026-12-18-phase1-pilot.md  # Fork Phase 1 pilot experiment log & Before/After metrics
 │   └── charts/                 # 2x Retina PNG & SVG charts for experiment diffs
