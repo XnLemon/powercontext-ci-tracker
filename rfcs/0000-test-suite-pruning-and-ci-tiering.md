@@ -59,7 +59,7 @@
 
 1. **子进程笛卡尔积爆炸**：例如 `tests/test_automatic_prompt_privacy.py` 对同一套由 `make integration-lifecycle` 生成的共享脱敏规则，跨多个宿主重复冷启动 `ThreadingHTTPServer` + Python 子进程，单文件消耗 **401 CPU-s**，占全部 12,924 个 `unit` 用例总算力的 **9.1%**。
 2. **单元测试里的真实时钟等待与默认生产超时**：部分 `unit` 用例对纯内存 fake 对象沿用 30s 生产就绪超时，或在 fixture 中硬编码 `time.sleep(6..12)` / 未拦截子进程内 `time.sleep(attempt * 5)`，造成单个用例空等 **12–30 秒**。
-3. **极防御性静态文本镜像测试**：大量 CI / workflow / docs 单元测试通过 `read_text()` 或加载 `master.yml` 锁死步骤索引、runner 标签名、环境变量字符串和文档正文格式，既不能验证真实运行时行为，又在每次重构 CI 或调整文档时制造高摩擦误报。
+3. **极防御性静态镜像测试**：除部分 CI / workflow / docs 单元测试通过 `read_text()` 或加载 `master.yml` 锁死步骤索引、runner 标签名、环境变量字符串和文档正文格式外，还存在多处跨领域静态镜像——例如 `tests/test_api_contract.py` 在 31 个用例中重复 `yaml.safe_load` 解析整份 OpenAPI 并逐字段/逐英文 `description` 镜像 schema 与自动生成常量（单文件 **48.3 CPU-s**），`tests/test_observability_connect.py` 用 155 行硬锁 Grafana JSON 的 panel ID / `gridPos` 坐标 / 中文 UI override 名称，`tests/test_integration_manifest.py` 逐宿主镜像 `capabilities.toml` 字典。这类测试不验证运行时行为，却在常规重构、调布局或改文案时高频误报。
 4. **E2E 边界混杂 + CI 拓扑放大排队效应**：`tests/e2e/` 中混入了数十个重 mock / 直接调用私有方法（`._*`）的白盒文件；同时超过三分之一的绿 PR 命中 `.github/ci-paths.toml` 的 `full` 规则，单 PR 瞬间拉起 12 个 Python pod，叠加 `master.yml` 上 **38/45** 个后续任务串行等待 `tests` 完成，直接把 PR 排队 P90 推高到近 40 分钟。
 
 ---
@@ -74,7 +74,7 @@
 | --- | --- | --- |
 | **保留（Keep）** | 验证公开 HTTP / MCP / SDK / CLI / Runtime / Gateway 行为契约；保护并发、锁、权限、崩溃恢复或历史真实 Bug 回归 | 保持用例；若本身重型（如历史全版本迁移回放），Phase 3 迁入路径门控 + Nightly，**不删覆盖** |
 | **改写 / 压缩（Refactor）** | 覆盖目标有价值，但测试手段导致耗时异常（子进程笛卡尔积、真实 `sleep()`、每用例重建整套 FastAPI + SQLite lifespan） | 将“全量纯逻辑规则验证”沉入进程内毫秒级单测 + 保留每宿主最小端到端冒烟；注入假时钟/短超时；只读查询复用共享 fixture |
-| **清理（Prune）** | 锁死实现细节而非可观测行为：静态镜像 YAML 步骤/标签文本、正则抓取文档段落、重复拷贝的相同回归用例、已被真实 E2E 链路覆盖且深度耦合 `._*` 的纯 mock 镜像 | 直接删除，同步更新必要契约说明 |
+| **清理（Prune）** | 锁死实现细节而非可观测行为：静态镜像 YAML 步骤/标签文本、Grafana 面板 ID/坐标/UI 文案、OpenAPI 逐字段 `description` 与生成常量副本、TOML 字典镜像、正则抓取文档段落、重复拷贝的相同回归用例、已被真实 E2E 链路覆盖且深度耦合 `._*` 的纯 mock 镜像 | 直接删除或收敛为最小语义不变量；**严格保留**安全/漂移门控（如生成物新鲜度、Action SHA pin、runner 路由、可执行文档命令检查） |
 
 ## 2. 终态两层 CI 分工（目标模型）
 
@@ -108,25 +108,33 @@
 
 整体工作拆为 4 个阶段，每个阶段有清晰的源码范围、退出指标和独立评审边界。
 
-## Phase 0：度量基线与防回流护栏（已就绪）
+## Phase 0：度量基线与防回流护栏（优先落地）
 
 - **公开量化基线**：维护于 [XnLemon/powercontext-ci-tracker](https://github.com/XnLemon/powercontext-ci-tracker)，包含全库 PR 分档分布脚本（`collect_snapshot.py`）、自动 6 轨分拣清单（`audit_candidates.py` → [triage.md](https://github.com/XnLemon/powercontext-ci-tracker/blob/main/snapshots/2026-12-17-baseline/triage.md)）与实验前后对比绘图脚本（`plot_experiment_diff.py`）。
-- **防回流 Review 约定**：对齐 `AGENTS.md` / `REVIEW.md`，在常规 PR 评审中避免新增：
-  1. 静态镜像 workflow YAML / 文档正文的文本断言测试；
-  2. 跨宿主 × 全量规则集的子进程笛卡尔积矩阵；
-  3. 未注入假时钟/短超时的长时 `time.sleep` 或生产默认超时等待单测。
+- **防回流规则落地（对齐 `AGENTS.md` & `REVIEW.md`）**：先以独立轻量文档 PR 补齐 `AGENTS.md`（*Testing Guidelines*）与 `REVIEW.md`（新增 *Review test changes* 章节），第一时间拦住增量回流：
+  1. 禁止将受控文件镜像为静态文本/结构断言（workflow YAML 步骤顺序与 runner 标签、Grafana panel ID/坐标/UI 文案、TOML/manifest 字典镜像、文档正文原句、OpenAPI 逐字段 `description` 与生成常量副本）；
+  2. 要求 `unit` 保持快速且确定性：共享纯逻辑在进程内全量覆盖，子进程/多宿主仅跑代表性冒烟；注入假时钟或短超时替代真实 `sleep()` 与生产超时；大规格配置/只读 app fixture 跨用例复用而非逐测试重建或重复解析；
+  3. 明确 `tests/e2e/` 仅走公共边界，禁止放入 `._*` 白盒 monkeypatch、重 mock 镜像或测试框架自测；
+  4. 明确区分**必须保留的静态漂移与安全门控**（生成物新鲜度、Action 40 位 SHA pin、runner 路由校验、权限/401/403/503 覆盖、可执行文档片段检查）与脆弱文本锁，在 Review 中统一使用 `Test hygiene (non-blocking)` 标签分级处理。
 
 ## Phase 1（当前主攻）：清理极防御性测试与异常耗时尖刺
 
-**范围约束**：纯测试层改动，**不修改顶层 CI 拓扑与生产逻辑**，分 5 个小批依次提交 PR。
+**范围约束**：纯测试层改动，**不修改顶层 CI 拓扑与生产逻辑**，按主题拆分为独立小 PR 依次提交。
 
-| Batch | 目标与代表性源码位置（`master@799d33796`） | 现状实测开销 | 改造 / 清理策略 |
+| Batch | 目标与代表性源码位置（`master@d05047e5c`） | 现状实测开销 | 改造 / 清理策略 |
 | --- | --- | --- | --- |
-| **1.1** | **拆解子进程笛卡尔积**<br>[`tests/test_automatic_prompt_privacy.py#L37-L150`](https://github.com/oceanbase/powercontext/blob/799d33796/tests/test_automatic_prompt_privacy.py#L37-L150) | `401 CPU-s`（`unit` 9.1%，690 cases） | 纯函数全量覆盖 66 条规则（`0.15s`）+ 每宿主/适配器 5–7 条代表性冒烟（已在 fork 验证 **-91.6%**） |
-| **1.2** | **消除 `unit` 真时钟 `sleep()` 与默认超时**<br>[`tests/test_service_maintenance.py#L514-L547`](https://github.com/oceanbase/powercontext/blob/799d33796/tests/test_service_maintenance.py#L514-L547)<br>[`tests/test_ci_pipeline.py#L63-L165`](https://github.com/oceanbase/powercontext/blob/799d33796/tests/test_ci_pipeline.py#L63-L165)<br>[`tests/test_atomic_memory_migration_shards.py#L166-L185`](https://github.com/oceanbase/powercontext/blob/799d33796/tests/test_atomic_memory_migration_shards.py#L166-L185)<br>[`tests/native/test_install_sources.py`](https://github.com/oceanbase/powercontext/blob/799d33796/tests/native/test_install_sources.py) / `test_desktop_macos_bundle.py` | 单 case 空等 `12s–30s`；文件合计 `200+ CPU-s` | 注入推进式假时钟 / `sitecustomize` stub 重试 sleep / 删除重复超时测试 / 缩短测试专用超时阈值 |
-| **1.3** | **裁剪极防御性 CI / YAML / 文档文本镜像测试**<br>[`tests/test_ci_pipeline.py#L366-L421`](https://github.com/oceanbase/powercontext/blob/799d33796/tests/test_ci_pipeline.py#L366-L421)<br>[`tests/test_e2e_workflow_contract.py#L26-L163`](https://github.com/oceanbase/powercontext/blob/799d33796/tests/test_e2e_workflow_contract.py#L26-L163)<br>[`tests/builtin/persistence/test_mysql_schema.py#L182-L195`](https://github.com/oceanbase/powercontext/blob/799d33796/tests/builtin/persistence/test_mysql_schema.py#L182-L195) 及外围 CI wrapper 脚本簇（`test_ci_cache.py` / `test_ci_runners.py` 等） | 28 个候选文件；`CI / Release / Tooling` 占 `434 CPU-s` | 删去静态镜像 YAML 结构、步骤顺序、文档正则解析测试；**严格保留** `ci_changes.py` 路由逻辑、凭据脱敏与发布安全门控 |
-| **1.4** | **治理 `e2e` 尾部长刺与 `shard 0` 串行偏斜**<br>[`tests/e2e/test_gateway_http1_lifecycle.py#L506-L580`](https://github.com/oceanbase/powercontext/blob/799d33796/tests/e2e/test_gateway_http1_lifecycle.py#L506-L580)<br>[`tests/e2e/test_worker_logging.py`](https://github.com/oceanbase/powercontext/blob/799d33796/tests/e2e/test_worker_logging.py)<br>`serial.xml`：`test_zcode_service_chain.py` + `test_local_model_persistence_e2e.py` | 单 case `188.2s`；`worker_logging` `458 CPU-s`；`shard 0` 稳定慢 `+3.9m` | 缩短测试专用 hold/shutdown 超时；压缩子进程日志格式笛卡尔矩阵；审视 `serial` 标记必要性并重平衡分片 |
-| **1.5** | **瘦身 `tests/test_dashboard*.py` 伪单测**<br>[`tests/test_dashboard.py`](https://github.com/oceanbase/powercontext/blob/799d33796/tests/test_dashboard.py) 及 16 个同族文件 | `650 CPU-s`（`unit` 14.8%） | 合并重复路由渲染断言；对只读查询/分页/导出场景共享模块级 `TestClient` + 已初始化 SQLite fixture |
+| **1.1** | **拆解子进程笛卡尔积**<br>[`tests/test_automatic_prompt_privacy.py#L37-L150`](https://github.com/oceanbase/powercontext/blob/d05047e5c/tests/test_automatic_prompt_privacy.py#L37-L150) | `401 CPU-s`（`unit` 9.1%，690 cases） | 纯函数全量覆盖 66 条规则（`0.15s`）+ 每宿主/适配器 5–7 条代表性冒烟（已在 fork 验证 **-91.6%**） |
+| **1.2** | **消除 `unit` 真时钟 `sleep()`、默认超时与重试测试重叠**<br>[`tests/test_service_maintenance.py#L514-L547`](https://github.com/oceanbase/powercontext/blob/d05047e5c/tests/test_service_maintenance.py#L514-L547)<br>[`tests/test_ci_pipeline.py#L63-L165`](https://github.com/oceanbase/powercontext/blob/d05047e5c/tests/test_ci_pipeline.py#L63-L165)<br>[`tests/test_desktop_macos_bundle.py#L81-L138`](https://github.com/oceanbase/powercontext/blob/d05047e5c/tests/test_desktop_macos_bundle.py#L81-L138)（与 `test_ci_pipeline.py` 重叠测试 `build_macos.py` 重试且未 stub `time.sleep`，6 用例空睡 30+ 秒）<br>[`tests/test_atomic_memory_migration_shards.py#L166-L185`](https://github.com/oceanbase/powercontext/blob/d05047e5c/tests/test_atomic_memory_migration_shards.py#L166-L185)<br>[`tests/native/test_install_sources.py`](https://github.com/oceanbase/powercontext/blob/d05047e5c/tests/native/test_install_sources.py) | 单 case 空等 `12s–30s`；文件合计 `230+ CPU-s` | 注入推进式假时钟 / `sitecustomize` stub 重试 sleep / 去重 `build_macos.py` 重试与重复超时测试 / 缩短测试专用超时阈值 |
+| **1.3a** | **裁剪 CI / Workflow 静态 YAML 镜像**<br>[`tests/test_ci_pipeline.py#L366-L891`](https://github.com/oceanbase/powercontext/blob/d05047e5c/tests/test_ci_pipeline.py#L366-L891)<br>[`tests/test_e2e_workflow_contract.py#L26-L163`](https://github.com/oceanbase/powercontext/blob/d05047e5c/tests/test_e2e_workflow_contract.py#L26-L163)<br>[`tests/test_oceanbase_ci.py#L240-L451`](https://github.com/oceanbase/powercontext/blob/d05047e5c/tests/test_oceanbase_ci.py#L240-L451)（210L 静态 timeout 公式锁 + 两次 `pytest --collect-only` 子进程）<br>局部静态锁：[`tests/test_upgrade_release_gate.py#L536-L586`](https://github.com/oceanbase/powercontext/blob/d05047e5c/tests/test_upgrade_release_gate.py#L536-L586)、[`tests/test_ci_cache.py#L338-L386`](https://github.com/oceanbase/powercontext/blob/d05047e5c/tests/test_ci_cache.py#L338-L386) | 合计 ~700+ LOC 静态 YAML 镜像；`CI / Release / Tooling` 占 `434 CPU-s` | 删去步骤顺序、runner 标签、`if` 字符串与静态超时算术镜像；**保留**各文件内的可执行脚本、进程超时、发布门控与凭据脱敏测试 |
+| **1.3b** | **裁剪 OpenAPI / Grafana / Manifest / 文档静态镜像**<br>[`tests/test_api_contract.py`](https://github.com/oceanbase/powercontext/blob/d05047e5c/tests/test_api_contract.py)（1,241L / **48.3 CPU-s**：31 次重复 `yaml.safe_load` + 逐字段/`description` 文案/22 路径全集/生成常量镜像）<br>[`tests/test_observability_connect.py#L55-L210`](https://github.com/oceanbase/powercontext/blob/d05047e5c/tests/test_observability_connect.py#L55-L210) & [`tests/test_observability_cli.py#L104-L157`](https://github.com/oceanbase/powercontext/blob/d05047e5c/tests/test_observability_cli.py#L104-L157)（Grafana panel ID/`gridPos`/中文 UI 文案锁，后者在 7 次参数化中重复跑 7 遍）<br>[`tests/test_integration_manifest.py#L58-L104,#L158-L180`](https://github.com/oceanbase/powercontext/blob/d05047e5c/tests/test_integration_manifest.py#L158-L180)（12 宿主 `capabilities.toml` 字典镜像）<br>[`tests/builtin/persistence/test_mysql_schema.py#L185-L204`](https://github.com/oceanbase/powercontext/blob/d05047e5c/tests/builtin/persistence/test_mysql_schema.py#L185-L204)、[`tests/test_release_version.py#L109-L133`](https://github.com/oceanbase/powercontext/blob/d05047e5c/tests/test_release_version.py#L109-L133) | `test_api_contract` 单文件 `48.3s`；Grafana/Manifest/文档硬锁合计 400+ LOC | `test_api_contract` 模块级缓存 OpenAPI 解析并仅保留安全边界（401/403/503/Bearer）、Pydantic 回归与 `openapi() == contract`；Grafana 仅留语法/datasource 改写/不泄漏；Manifest 仅留漂移探针与 schema 校验；文档去掉固定原句与正则层数锁 |
+| **1.4** | **治理 `e2e` 尾部长刺与 `shard 0` 串行偏斜**<br>[`tests/e2e/test_gateway_http1_lifecycle.py#L506-L580`](https://github.com/oceanbase/powercontext/blob/d05047e5c/tests/e2e/test_gateway_http1_lifecycle.py#L506-L580)<br>[`tests/e2e/test_worker_logging.py`](https://github.com/oceanbase/powercontext/blob/d05047e5c/tests/e2e/test_worker_logging.py)<br>`serial.xml`：`test_zcode_service_chain.py` + `test_local_model_persistence_e2e.py` | 单 case `188.2s`；`worker_logging` `458 CPU-s`；`shard 0` 稳定慢 `+3.9m` | 缩短测试专用 hold/shutdown 超时；压缩子进程日志格式笛卡尔矩阵；审视 `serial` 标记必要性并重平衡分片 |
+| **1.5** | **瘦身 `tests/test_dashboard*.py` 伪单测**<br>[`tests/test_dashboard.py`](https://github.com/oceanbase/powercontext/blob/d05047e5c/tests/test_dashboard.py) 及 16 个同族文件 | `650 CPU-s`（`unit` 14.8%） | 合并重复路由渲染断言；对只读查询/分页/导出场景共享模块级 `TestClient` + 已初始化 SQLite fixture |
+
+**逐文件源码复核后明确保留的安全/契约测试（不列入清理范围）**：
+- 可执行文档回归：`test_knowledge_base_install_docs.py`、`test_agent_install_storage.py`、`test_cli_workbuddy.py#L319`（实际通过 `bash` / `CliRunner` 执行文档片段）；
+- 容器与部署真实契约：`test_docker_contract.py`（实测 `HTTPServer` `HEALTHCHECK`）、`test_helm_chart.py`（实测 `helm template` + `ServerSettings` 安全约束）；
+- CI 路由/供应链/发布/缓存与脱敏核心工具：`test_ci_runners.py`、`test_workflow_actions.py`、`test_ci_changes.py`、`test_ci_docker_release.py`、`test_ci_release_verification.py`、`test_ci_tool_setup.py`、`test_ci_package_cache.py`、`test_ci_python_mirror.py`、`test_ci_node_mirror.py`、`test_scan_e2e_evidence.py`；
+- 生成物防漂移契约：`test_integration_lifecycle.py`、`test_api_generation.py`。
 
 **Phase 1 量化退出指标**：
 - `unit` 套件总 CPU-s 下降 **25% – 35%**；
@@ -164,26 +172,6 @@
 
 4. **`tests/builtin/` 长尾核心套件治理（滚动进行）**：
    - `tests/builtin/`（100k+ LOC）承载核心并发、锁、权限与崩溃恢复不变量，不做一次性大扫荡，而是随各模块 owner 的迭代滚动演进。
-
----
-
-# Drawbacks
-
-1. **误删隐性回归保护的风险**：部分耦合度高的历史单测可能顺带保护了某个尚未写进 E2E 的边界条件。缓解措施：坚持小批量 PR（每次 1–3 个关联文件）、逐条核对覆盖等价性，并用纯函数全矩阵（如 `prompt_privacy` 66 条规则 `0.15s` 全跑）替代子进程重跑，而非直接砍规则。
-2. **Phase 3 Nightly 分层的反馈延迟**：将部分重套件从全量 PR 移至“路径门控 + Nightly”后，跨模块隐式破坏在极端情况下可能延迟至 Nightly 暴露（≤24h）。缓解措施：敏感路径 PR 强制触发 + Nightly 失败自动归因与值守机制；且该变化留到 Phase 3 另行评审，不与 Phase 1 耦合。
-3. **多周持续推进的评审开销**：大拆小会带来多轮 PR Review。缓解措施：每个 PR 附带标准化的 Before/After JUnit 数据与可视化对比图，并按周在 DM 同步聚合进展，把维护者单次评审成本压到最低。
-
----
-
-# Rationale and alternatives
-
-- **备选方案 A：仅扩容 CI Runner 池，不清理测试**
-  - 放弃原因：只能暂时缓解 34–39m 的排队尾延迟，无法消除单用例 188s / 30s 串行长尾、401s 子进程笛卡尔积以及高耦合测试给日常功能开发带来的维护税；随着代码增长，排队问题很快会再次复现。
-- **备选方案 B：先直接改 `master.yml` 做 PR / Nightly 硬切分**
-  - 放弃原因：在测试内部仍混杂白盒 E2E 与大量可压缩的人为 `sleep`/笛卡尔积前就硬切分层，会把低质量测试原样搬进 Nightly、掩盖真实瓶颈，也难以说清 PR 门禁究竟该保留哪些行为契约。
-- **备选方案 C：基于静态扫描指标（mock 数 / `._*` 数）批量自动裁剪**
-  - 放弃原因：误伤率不可接受（实测已发现 fake client 自带 `self._*` 造成的假阳性），必须结合真实 JUnit 数据与人工契约审查。
-- **采用当前渐进方案的理由**：Phase 1 零生产改动、零 CI 拓扑风险，fork 试点已证明单批即可削减 80% 耗时且覆盖零损失；边产出确定性收益边建立共识，再稳步推进 Phase 2 与 Phase 3。
 
 ---
 
